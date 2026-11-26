@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Eduvia</title>
-<meta name="description" content="Eduvia – mokymosi svetainė mokiniams: fizikos temos „Slėgis“ ir „Mechaninis darbas, galia, energija“ bei istorijos tema „Lietuvos nepriklausomybės karas“ – teorija, pavyzdžiai, interaktyvus žemėlapis ir klausimai.">
+<meta name="description" content="Eduvia – mokymosi svetainė mokiniams: fizikos temos „Slėgis“, „Mechaninis darbas, galia, energija“ ir „Paprastieji mechanizmai“ bei istorijos tema „Lietuvos nepriklausomybės karas“ – teorija, pavyzdžiai, interaktyvus žemėlapis ir klausimai.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%234f46e5'/%3E%3Ctext x='32' y='45' font-size='34' text-anchor='middle' fill='white' font-family='sans-serif'%3EE%3C/text%3E%3C/svg%3E">
 <style>
 /* =====================================================================
@@ -885,6 +885,156 @@ function buildWorkAngle(){
     '</svg>';
 }
 
+/* ---------------------------------------------------------------------
+   PAPRASTŲJŲ MECHANIZMŲ SCHEMOS (SVG)
+   --------------------------------------------------------------------- */
+function pmSvg(w,h,label,inner){
+  return '<svg viewBox="0 0 '+w+' '+h+'" role="img" aria-label="'+label+'">'+inner+'</svg>';
+}
+function pmMarker(id,color,size){
+  return '<marker id="'+id+'" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="'+(size||7)+'" markerHeight="'+(size||7)+'" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="'+color+'"/></marker>';
+}
+const PM_RED='#dc2626', PM_BLUE='#2563eb', PM_TEAL='#0f766e', PM_GREY='#64748b', PM_STEEL='#94a3b8';
+
+/* DVIPETIS SVERTAS: atramos taškas tarp jėgų, parodyti jėgų pečiai */
+function buildLever(){
+  return pmSvg(620,286,'Svertas: atramos taškas, jėgos ir jų pečiai',
+    '<defs>'+pmMarker('lmRedL',PM_RED)+pmMarker('lmBlueL',PM_BLUE)+pmMarker('lmTealL',PM_TEAL,6)+'</defs>'+
+    '<line x1="244" y1="210" x2="396" y2="210" stroke="'+PM_GREY+'" stroke-width="3"/>'+
+    '<polygon points="296,210 344,210 320,124" fill="'+PM_STEEL+'" opacity=".45"/>'+
+    '<rect x="66" y="104" width="488" height="14" rx="7" fill="rgba(96,165,250,.22)" stroke="#60a5fa" stroke-width="2"/>'+
+    '<circle cx="320" cy="111" r="5.5" fill="currentColor"/>'+
+    '<line x1="326" y1="126" x2="352" y2="140" stroke="currentColor" stroke-width="1.2" opacity=".6"/>'+
+    '<text x="356" y="145" font-size="13" fill="currentColor" opacity=".8">atramos taškas O</text>'+
+    '<line x1="104" y1="34" x2="104" y2="98" stroke="'+PM_RED+'" stroke-width="3.5" marker-end="url(#lmRedL)"/>'+
+    '<text x="104" y="26" text-anchor="middle" font-size="17" font-weight="700" fill="'+PM_RED+'">F₁</text>'+
+    '<line x1="516" y1="34" x2="516" y2="98" stroke="'+PM_BLUE+'" stroke-width="3.5" marker-end="url(#lmBlueL)"/>'+
+    '<text x="516" y="26" text-anchor="middle" font-size="17" font-weight="700" fill="'+PM_BLUE+'">F₂</text>'+
+    '<line x1="106" y1="256" x2="318" y2="256" stroke="'+PM_TEAL+'" stroke-width="2" marker-start="url(#lmTealL)" marker-end="url(#lmTealL)"/>'+
+    '<line x1="104" y1="238" x2="104" y2="272" stroke="'+PM_TEAL+'" stroke-width="1.6"/>'+
+    '<line x1="320" y1="238" x2="320" y2="272" stroke="'+PM_TEAL+'" stroke-width="1.6"/>'+
+    '<text x="212" y="249" text-anchor="middle" font-size="16" font-weight="700" fill="'+PM_TEAL+'">l₁</text>'+
+    '<line x1="322" y1="256" x2="514" y2="256" stroke="'+PM_TEAL+'" stroke-width="2" marker-start="url(#lmTealL)" marker-end="url(#lmTealL)"/>'+
+    '<line x1="516" y1="238" x2="516" y2="272" stroke="'+PM_TEAL+'" stroke-width="1.6"/>'+
+    '<text x="418" y="249" text-anchor="middle" font-size="16" font-weight="700" fill="'+PM_TEAL+'">l₂</text>'
+  );
+}
+
+/* DVIPETIS ir VIENPETIS svertas – du maži paveikslėliai */
+function buildLeverTypes(){
+  const dvipetis=pmSvg(300,200,'Dvipetis svertas – jėgos veikia abiejose atramos taško pusėse',
+    '<defs>'+pmMarker('lmRedD',PM_RED,6)+pmMarker('lmBlueD',PM_BLUE,6)+'</defs>'+
+    '<line x1="112" y1="156" x2="188" y2="156" stroke="'+PM_GREY+'" stroke-width="3"/>'+
+    '<polygon points="126,156 174,156 150,104" fill="'+PM_STEEL+'" opacity=".45"/>'+
+    '<rect x="26" y="88" width="248" height="12" rx="6" fill="rgba(96,165,250,.22)" stroke="#60a5fa" stroke-width="2"/>'+
+    '<circle cx="150" cy="94" r="4.5" fill="currentColor"/>'+
+    '<line x1="52" y1="30" x2="52" y2="82" stroke="'+PM_RED+'" stroke-width="3" marker-end="url(#lmRedD)"/>'+
+    '<text x="52" y="23" text-anchor="middle" font-size="14" font-weight="700" fill="'+PM_RED+'">F₁</text>'+
+    '<line x1="248" y1="30" x2="248" y2="82" stroke="'+PM_BLUE+'" stroke-width="3" marker-end="url(#lmBlueD)"/>'+
+    '<text x="248" y="23" text-anchor="middle" font-size="14" font-weight="700" fill="'+PM_BLUE+'">F₂</text>'+
+    '<text x="150" y="186" text-anchor="middle" font-size="12.5" fill="currentColor" opacity=".75">atraminis taškas per vidurį</text>'
+  );
+  const vienpetis=pmSvg(300,200,'Vienpetis svertas – jėgos veikia vienoje atramos taško pusėje',
+    '<defs>'+pmMarker('lmRedV',PM_RED,6)+pmMarker('lmBlueV',PM_BLUE,6)+'</defs>'+
+    '<line x1="238" y1="156" x2="286" y2="156" stroke="'+PM_GREY+'" stroke-width="3"/>'+
+    '<polygon points="252,156 286,156 269,104" fill="'+PM_STEEL+'" opacity=".45"/>'+
+    '<rect x="26" y="88" width="248" height="12" rx="6" fill="rgba(96,165,250,.22)" stroke="#60a5fa" stroke-width="2"/>'+
+    '<circle cx="269" cy="94" r="4.5" fill="currentColor"/>'+
+    '<line x1="58" y1="30" x2="58" y2="82" stroke="'+PM_BLUE+'" stroke-width="3" marker-end="url(#lmBlueV)"/>'+
+    '<text x="58" y="23" text-anchor="middle" font-size="14" font-weight="700" fill="'+PM_BLUE+'">F</text>'+
+    '<line x1="196" y1="30" x2="196" y2="82" stroke="'+PM_RED+'" stroke-width="3" marker-end="url(#lmRedV)"/>'+
+    '<text x="196" y="23" text-anchor="middle" font-size="14" font-weight="700" fill="'+PM_RED+'">P</text>'+
+    '<text x="150" y="186" text-anchor="middle" font-size="12.5" fill="currentColor" opacity=".75">atraminis taškas gale (abu veikia vienoje pusėje)</text>'
+  );
+  return '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px">'+dvipetis+vienpetis+'</div>';
+}
+
+/* NEJUDAMASIS SKRIDINYS */
+function buildPulleyFixed(){
+  return pmSvg(300,300,'Nejudamasis skridinys: pakelti krovinį reikia tokios pat jėgos',
+    '<defs>'+pmMarker('pmRedF',PM_RED,6)+pmMarker('pmBlueF',PM_BLUE,6)+'</defs>'+
+    '<line x1="40" y1="34" x2="260" y2="34" stroke="'+PM_GREY+'" stroke-width="4"/>'+
+    '<line x1="150" y1="34" x2="150" y2="62" stroke="'+PM_GREY+'" stroke-width="3"/>'+
+    '<circle cx="150" cy="96" r="34" fill="none" stroke="'+PM_GREY+'" stroke-width="4"/>'+
+    '<circle cx="150" cy="96" r="4" fill="currentColor"/>'+
+    '<path d="M116,96 A34,34 0 0 0 184,96" fill="none" stroke="'+PM_GREY+'" stroke-width="2.5"/>'+
+    '<line x1="116" y1="96" x2="116" y2="196" stroke="'+PM_GREY+'" stroke-width="2.5"/>'+
+    '<line x1="184" y1="96" x2="184" y2="206" stroke="'+PM_GREY+'" stroke-width="2.5"/>'+
+    '<path d="M104,196 H128 L124,224 H108 Z" fill="rgba(148,163,184,.35)" stroke="'+PM_GREY+'" stroke-width="2"/>'+
+    '<text x="116" y="242" text-anchor="middle" font-size="13" font-weight="700" fill="'+PM_RED+'">P = m·g</text>'+
+    '<line x1="184" y1="206" x2="184" y2="252" stroke="'+PM_BLUE+'" stroke-width="3.5" marker-start="url(#pmBlueF)" marker-end="url(#pmBlueF)"/>'+
+    '<text x="200" y="238" font-size="15" font-weight="700" fill="'+PM_BLUE+'">F</text>'+
+    '<text x="150" y="288" text-anchor="middle" font-size="12.5" fill="currentColor" opacity=".8">F = P · kelias s = h</text>'
+  );
+}
+
+/* KILNOJAMASIS SKRIDINYS */
+function buildPulleyMovable(){
+  return pmSvg(300,300,'Kilnojamasis skridinys: jėga pusė krovinio svorio, virvės reikia dvigubai ilgesnės',
+    '<defs>'+pmMarker('pmRedM',PM_RED,6)+pmMarker('pmBlueM',PM_BLUE,6)+pmMarker('pmTealM',PM_TEAL,5)+'</defs>'+
+    '<line x1="34" y1="30" x2="266" y2="30" stroke="'+PM_GREY+'" stroke-width="4"/>'+
+    '<rect x="60" y="24" width="14" height="14" fill="'+PM_STEEL+'"/>'+
+    '<line x1="70" y1="36" x2="70" y2="168" stroke="'+PM_GREY+'" stroke-width="2.5"/>'+
+    '<path d="M70,168 A36,36 0 0 0 142,168" fill="none" stroke="'+PM_GREY+'" stroke-width="2.5"/>'+
+    '<circle cx="106" cy="168" r="36" fill="none" stroke="'+PM_GREY+'" stroke-width="4"/>'+
+    '<circle cx="106" cy="168" r="4" fill="currentColor"/>'+
+    '<line x1="142" y1="168" x2="142" y2="40" stroke="'+PM_GREY+'" stroke-width="2.5"/>'+
+    '<line x1="142" y1="150" x2="142" y2="76" stroke="'+PM_BLUE+'" stroke-width="3.5" marker-end="url(#pmBlueM)"/>'+
+    '<text x="158" y="94" font-size="15" font-weight="700" fill="'+PM_BLUE+'">F</text>'+
+    '<line x1="106" y1="204" x2="106" y2="222" stroke="'+PM_GREY+'" stroke-width="2.5"/>'+
+    '<rect x="84" y="222" width="44" height="34" rx="3" fill="rgba(148,163,184,.35)" stroke="'+PM_GREY+'" stroke-width="2"/>'+
+    '<text x="106" y="244" text-anchor="middle" font-size="12" font-weight="700" fill="'+PM_RED+'">P</text>'+
+    '<line x1="40" y1="204" x2="40" y2="256" stroke="'+PM_TEAL+'" stroke-width="2" marker-start="url(#pmTealM)" marker-end="url(#pmTealM)"/>'+
+    '<text x="30" y="234" text-anchor="end" font-size="14" font-weight="700" fill="'+PM_TEAL+'">h</text>'+
+    '<text x="186" y="150" font-size="13" fill="'+PM_TEAL+'">l = 2h</text>'+
+    '<text x="150" y="288" text-anchor="middle" font-size="12.5" fill="currentColor" opacity=".8">F = P / 2</text>'
+  );
+}
+
+/* NUOŽULNIOJI PLOKŠTUMA */
+function buildIncline(){
+  return pmSvg(620,320,'Nuožulnioji plokštuma: ilgis l, aukštis h, tempimo jėga F',
+    '<defs>'+pmMarker('pmRedI',PM_RED,7)+pmMarker('pmBlueI',PM_BLUE,7)+pmMarker('pmTealI',PM_TEAL,6)+'</defs>'+
+    '<line x1="40" y1="262" x2="560" y2="262" stroke="'+PM_GREY+'" stroke-width="4"/>'+
+    '<polygon points="100,262 500,262 500,84" fill="rgba(96,165,250,.18)" stroke="#60a5fa" stroke-width="2.5"/>'+
+    '<line x1="500" y1="84" x2="500" y2="262" stroke="#60a5fa" stroke-width="1.5" stroke-dasharray="5 4" opacity=".7"/>'+
+    '<line x1="540" y1="90" x2="540" y2="256" stroke="'+PM_TEAL+'" stroke-width="2" marker-start="url(#pmTealI)" marker-end="url(#pmTealI)"/>'+
+    '<line x1="500" y1="84" x2="552" y2="84" stroke="'+PM_TEAL+'" stroke-width="1.4" stroke-dasharray="4 3"/>'+
+    '<line x1="500" y1="262" x2="552" y2="262" stroke="'+PM_TEAL+'" stroke-width="1.4" stroke-dasharray="4 3"/>'+
+    '<text x="556" y="176" font-size="16" font-weight="700" fill="'+PM_TEAL+'">h</text>'+
+    '<text x="300" y="196" font-size="16" font-weight="700" fill="'+PM_TEAL+'" transform="rotate(-24.2 300 196)">l</text>'+
+    '<g transform="translate(268,184) rotate(-24.2)">'+
+      '<rect x="-20" y="-26" width="40" height="26" rx="3" fill="rgba(251,191,36,.45)" stroke="#d97706" stroke-width="2"/>'+
+      '<line x1="0" y1="-16" x2="86" y2="-16" stroke="'+PM_BLUE+'" stroke-width="3.5" marker-end="url(#pmBlueI)"/>'+
+      '<line x1="0" y1="-16" x2="0" y2="78" stroke="'+PM_RED+'" stroke-width="3.5" marker-end="url(#pmRedI)"/>'+
+    '</g>'+
+    '<text x="382" y="112" font-size="16" font-weight="700" fill="'+PM_BLUE+'">F</text>'+
+    '<text x="242" y="248" font-size="16" font-weight="700" fill="'+PM_RED+'">P = m·g</text>'+
+    '<text x="300" y="300" text-anchor="middle" font-size="12.5" fill="currentColor" opacity=".8">Idealiu atveju (be trinties): F · l = P · h</text>'
+  );
+}
+
+/* JĖGOS PETIES RADIMAS, KAI JĖGA VEIKIA KAMPU */
+function buildMomentArm(){
+  return pmSvg(560,300,'Jėgos petys – trumpiausias atstumas nuo ašies iki jėgos veikimo linijos',
+    '<defs>'+pmMarker('pmRedA',PM_RED,7)+pmMarker('pmTealA',PM_TEAL,6)+'</defs>'+
+    '<line x1="176" y1="196" x2="264" y2="196" stroke="'+PM_GREY+'" stroke-width="3"/>'+
+    '<polygon points="192,196 248,196 220,132" fill="'+PM_STEEL+'" opacity=".45"/>'+
+    '<rect x="40" y="126" width="400" height="12" rx="6" fill="rgba(96,165,250,.22)" stroke="#60a5fa" stroke-width="2"/>'+
+    '<circle cx="220" cy="132" r="5" fill="currentColor"/>'+
+    '<text x="204" y="122" text-anchor="end" font-size="13" font-weight="700" fill="currentColor" opacity=".85">O</text>'+
+    '<line x1="440" y1="132" x2="300" y2="272" stroke="'+PM_GREY+'" stroke-width="2" stroke-dasharray="6 5" opacity=".85"/>'+
+    '<line x1="404" y1="168" x2="368" y2="204" stroke="'+PM_RED+'" stroke-width="3.5" marker-end="url(#pmRedA)"/>'+
+    '<text x="414" y="164" font-size="16" font-weight="700" fill="'+PM_RED+'">F</text>'+
+    '<line x1="220" y1="132" x2="332" y2="244" stroke="'+PM_TEAL+'" stroke-width="2.5" marker-end="url(#pmTealA)"/>'+
+    '<path d="M332,214 L356,244 L326,268" fill="none" stroke="'+PM_TEAL+'" stroke-width="1.5" opacity=".55"/>'+
+    '<text x="258" y="172" font-size="16" font-weight="700" fill="'+PM_TEAL+'">l</text>'+
+    '<path d="M332,244 m0,0 l-16,4 l6,14" fill="none" stroke="'+PM_TEAL+'" stroke-width="1.5"/>'+
+    '<text x="380" y="290" text-anchor="middle" font-size="12.5" fill="currentColor" opacity=".8">l – statmenai jėgos veikimo linijai</text>'
+  );
+}
+
+
 const FIGS={
   hill:buildHill(),
   energyBars:buildEnergyBars(),
@@ -901,7 +1051,13 @@ const FIGS={
   beakers:buildBeakers(),
   tubes:buildTubes(),
   blocks:buildBlocks(),
-  glasses:buildGlasses()
+  glasses:buildGlasses(),
+  pmLever:buildLever(),
+  pmLeverTypes:buildLeverTypes(),
+  pmPulleyFixed:buildPulleyFixed(),
+  pmPulleyMovable:buildPulleyMovable(),
+  pmIncline:buildIncline(),
+  pmMomentArm:buildMomentArm()
 };
 
 /* ---------------------------------------------------------------------
@@ -1007,7 +1163,7 @@ const DATA={
       id:'fizika',
       name:'Fizika',
       icon:'⚛️',
-      description:'Slėgis, plūduriavimas, darbas, galia, energija ir kiti reiškiniai, paaiškinantys mus supantį pasaulį.',
+      description:'Slėgis, darbas, galia, energija, paprastieji mechanizmai ir kiti reiškiniai, paaiškinantys mus supantį pasaulį.',
       topics:[
         {
           id:'slegis',
@@ -3656,8 +3812,1307 @@ parts:[
 explanation:'Masė randama iš tankio ir tūrio: [[ m = rho * V ]].'
 }
             ]
+          }
+        },
+        {
+          id:'paprastieji-mechanizmai',
+          name:'Paprastieji mechanizmai',
+          subtitle:'Mechaninis darbas ir galia, jėgos momentas, svertas, skridinys, nuožulnioji plokštuma, auksinė mechanikos taisyklė ir naudingumo koeficientas.',
+          control:{
+            items:[
+              {label:'I variantas', file:'kontrolinis/pm-1-variantas.jpg'},
+              {label:'II variantas', file:'kontrolinis/pm-2-variantas.jpg'},
+              {label:'IV variantas', file:'kontrolinis/pm-4-variantas.jpg'},
+              {label:'V variantas', file:'kontrolinis/pm-5-variantas.jpg'}
+            ]
+          },
+          sections:[
+
+/* ---------- 1. KAS YRA PAPRASTIEJI MECHANIZMAI? ---------- */
+{
+id:'ivadas',
+title:'Kas yra paprastieji mechanizmai?',
+html:`
+<p><b>Paprastieji mechanizmai</b> – tai nesudėtingi įrenginiai, kurie padeda atlikti mechaninį darbą: <b>pakeičia jėgos didumą</b> (sumažina arba padidina), <b>pakeičia jėgos kryptį</b> arba daro abu dalykus. Jie nėra „stebuklingos mašinos“ – jie tik leidžia tą patį darbą atlikti <b>patogiau</b>: mažesne jėga, patogesne kryptimi arba patogesnėje vietoje.</p>
+
+<div class="callout info"><span class="ico">📌</span><div><span class="co-title">Paprastieji, bet labai svarbūs</span><p>Visos sudėtingos mašinos – kranas, ekskavatorius, dviratis, liftas, automobilio pavarų dėžė – sudarytos iš tų pačių kelių paprastųjų mechanizmų. Jei suprasi svertą ir skridinį, suprasi ir kraną.</p></div></div>
+
+<div class="callout tip"><span class="ico">🔗</span><div><span class="co-title">Prieš šią temą</span><p>Mechaninis darbas, galia ir energija jau išdėstyti atskiroje temoje – <a href="#/fizika/darbas-galia-energija"><b>Mechaninis darbas, galia, energija</b></a>. Šioje temoje prireiks tik kelių dalykų iš ten: darbo [[ A = F * s ]], potencinės energijos [[ E_p = m * g * h ]] ir galios [[ N = A / t ]].</p></div></div>
+
+<h3>Šešios pagrindinės rūšys</h3>
+<div class="grid-3">
+  <div class="mini-card"><div class="big-ico">⚖️</div><h4>Svertas</h4><p>Kietas kūnas, galintis suktis apie atramos tašką. Pavyzdžiai: sūpynės, žirklės, laužtuvas, karutis, irklas, riešutų spaustukas.</p></div>
+  <div class="mini-card"><div class="big-ico">🎡</div><h4>Skridinys</h4><p>Ant ašies užmautas ratukas su grioveliu virvei. Pavyzdžiai: šulinio kablys, krano kablys, sporto salės treniruoklis, užuolaidų mechanizmas.</p></div>
+  <div class="mini-card"><div class="big-ico">📐</div><h4>Nuožulnioji plokštuma</h4><p>Pasvirusi plokštuma, kuria krovinys keliamas ne stačiai, o palaipsniui. Pavyzdžiai: rampa, neįgaliojo vežimėlio pandusas, kalnų kelio serpentinas.</p></div>
+  <div class="mini-card"><div class="big-ico">🪓</div><h4>Pleištas</h4><p>Du susijungę nuožulnieji paviršiai, smailėjantys į kraštą. Pavyzdžiai: kirvis, peilis, vinis, adata, plūgas.</p></div>
+  <div class="mini-card"><div class="big-ico">🔩</div><h4>Sraigtas</h4><p>Nuožulnioji plokštuma, apvyniota apie cilindrą. Pavyzdžiai: varžtas, kamštienos traukė, automobilio domkratas, mėsos malūnėlis.</p></div>
+  <div class="mini-card"><div class="big-ico">☸️</div><h4>Ratas su ašimi</h4><p>Du skirtingo spindulio ratai, sukasi kartu. Pavyzdžiai: durų rankena, vairas, šulinio vartai, vandens malūno ratas.</p></div>
+</div>
+
+<h3>Kur juos sutinkame kasdien</h3>
+<table class="data-table">
+  <tr><th>Daiktas ar reiškinys</th><th>Koks tai mechanizmas</th><th>Ką jis duoda</th></tr>
+  <tr><td>Žirklės</td><td>dvipetis svertas</td><td>maža rankos jėga nukerpa storą popierių</td></tr>
+  <tr><td>Nagų žnyplės, riešutų spaustukas</td><td>vienpetis svertas</td><td>stipriai suspaudžia mažame plote</td></tr>
+  <tr><td>Laužtuvas, plaktukas traukiant vinį</td><td>vienpetis svertas</td><td>ilgas petys – didelis jėgos laimėjimas</td></tr>
+  <tr><td>Karutis (taškas, ratai priekyje)</td><td>vienpetis svertas</td><td>sunkų krovinį vežti lengviau</td></tr>
+  <tr><td>Sūpynės</td><td>dvipetis svertas</td><td>mažesnis vaikas atsveria didesnį</td></tr>
+  <tr><td>Šulinio kablys, vėliavos keltuvas</td><td>nejudamasis skridinys</td><td>traukti patogiau – žemyn, o krovinys kyla</td></tr>
+  <tr><td>Statybinis keltuvas su kilnojamuoju skridiniu</td><td>kilnojamasis skridinys</td><td>jėga sumažėja 2 kartus</td></tr>
+  <tr><td>Krano strėlė ir kablys</td><td>skridinių sistema (polispastas)</td><td>didžiulis laimėjimas jėga</td></tr>
+  <tr><td>Rampa į sandėlį, įvažiavimas į garažą</td><td>nuožulnioji plokštuma</td><td>kyla lėčiau, bet mažesne jėga</td></tr>
+  <tr><td>Kalnų kelias serpentinas</td><td>nuožulnioji plokštuma</td><td>kelias ilgesnis, bet įkalnė nuožulnesnė</td></tr>
+  <tr><td>Kirvis, peilis, plūgas</td><td>pleištas</td><td>maža jėga „skrodžia“ medžiagą</td></tr>
+  <tr><td>Varžtas, domkratas</td><td>sraigtas</td><td>sukant maža jėga, gaunamas didelis spaudimas</td></tr>
+  <tr><td>Durų rankena, vairas, vandens čiaupas</td><td>ratas su ašimi</td><td>didelis petys – maža jėga įveikia pasipriešinimą</td></tr>
+  <tr><td>Dviračio pedalas ir grandinė</td><td>ratas su ašimi + svertas</td><td>kojos jėga perduodama ratui</td></tr>
+</table>
+
+<div class="callout warn"><span class="ico">⚠️</span><div><span class="co-title">Svarbiausia, ką reikia įsiminti</span><p>Nė vienas paprastasis mechanizmas <b>nelaimi darbo</b>. Jis gali sumažinti jėgą, bet tada teks nueiti ilgesnį kelią. Jei jėga sumažėja 4 kartus, kelias pailgėja 4 kartus. Tai vadinama <b>auksine mechanikos taisykle</b> (ją aptarsime atskirai).</p></div></div>
+
+<details class="reveal"><summary>Pasitikrink: kodėl kranas gali pakelti dešimtis tonų, nors variklis nėra toks galingas?</summary><div><p>Nes krano strėlėje ir kablyje įtaisyta <b>skridinių sistema</b>. Kiekvienas kilnojamasis skridinys jėgą sumažina 2 kartus, o virvė trumpėja tiek pat kartų ilgiau. Variklis traukia ilgą virvę maža jėga, o kabelyje susidaro didelė keliamoji jėga.</p></div></details>
+`
+},
+
+/* ---------- 4. SUKIMOSI AŠIS IR JĖGOS PETYS ---------- */
+{
+id:'jegos-petys',
+title:'Sukimosi ašis ir jėgos petys',
+html:`
+<p>Kai kūnas sukasi (arba gali suktis) apie tam tikrą tašką, to taško neužtenka apibūdinti jėgai. Svarbu ir <b>kur</b> ta jėga veikia. Tam įvedamas jėgos petys.</p>
+
+<div class="callout info"><span class="ico">📌</span><div><span class="co-title">Apibrėžimas</span><p><b>Jėgos petys</b> (žymimas l) – trumpiausias atstumas nuo sukimosi ašies iki <b>jėgos veikimo linijos</b>. Matuojamas metrais: [l] = 1 m.</p></div></div>
+
+<div class="figure">${FIGS.pmMomentArm}<div class="fig-caption">Jėgos veikimo linija – tiesė, pagal kurią nukreipta jėga. Petys l – statmuo nuo ašies O iki šios tiesės. Jei jėga veikia kampu, petys yra <b>trumpesnis</b> už atstumą iki taikymo taško.</div></div>
+
+<h3>Kaip rasti petį: 3 žingsniai</h3>
+<ol class="steps">
+  <li><b>Nubrėžk jėgos veikimo liniją</b> – pratęsk jėgos rodyklę į abi puses tiesia linija.</li>
+  <li><b>Iš sukimosi ašies nuleisk statmenį</b> į tą liniją (statmuo – 90° kampu).</li>
+  <li><b>Išmatuok tą statmenį</b> – tai ir bus jėgos petys.</li>
+</ol>
+
+<div class="callout warn"><span class="ico">⚠️</span><div><span class="co-title">Dažniausia klaida</span><p>Petys – <b>ne atstumas nuo ašies iki jėgos taikymo taško</b>. Jei jėga nukreipta ne statmenai, petys yra statmuo iki jėgos veikimo linijos. Petys visada yra trumpiausias įmanomas atstumas, todėl jis niekada nebūna ilgesnis už atstumą iki taikymo taško.</p></div></div>
+
+<h3>Kas yra sukimosi ašis?</h3>
+<div class="grid-3">
+  <div class="mini-card"><h4>Durys</h4><p>Sukimosi ašis – vyriai. Rankena yra toli nuo jų, todėl petys didelis ir duris atidaryti lengva.</p></div>
+  <div class="mini-card"><h4>Veržliaraktis</h4><p>Sukimosi ašis – veržlės centras. Kuo ilgesnis raktas, tuo ilgesnis petys ir tuo mažesnės jėgos reikia.</p></div>
+  <div class="mini-card"><h4>Svertas</h4><p>Sukimosi ašis – atramos taškas. Abi jėgos turi savo pečius, matuojamus nuo šio taško.</p></div>
+</div>
+
+<h3>Pavyzdžiai</h3>
+<ul>
+  <li><b>Petys 0,4 m:</b> jėga veikia 0,4 m atstumu nuo ašies statmenai – petys l = 0,4 m.</li>
+  <li><b>Petys 0:</b> jei jėgos veikimo linija eina <b>per pačią ašį</b>, petys lygus 0. Tokia jėga kūno nepasuka (pvz., spaudžiant duris ties vyriais).</li>
+  <li><b>Kampas:</b> 1 m ilgio svirtis, jėga nukreipta 30° kampu į svirtį. Petys: l = 1 m · sin 30° = 0,5 m.</li>
+</ul>
+
+<details class="reveal"><summary>Pasitikrink: kodėl sunkvežimio vairo ratas didelis?</summary><div><p>Didelis ratas reiškia didelį petį: rankos jėga veikia toli nuo vairo ašies, todėl sukuriamas didelis jėgos momentas ir sunkvežimio ratus pasukti lengviau, nors pati rankos jėga nedidelė.</p></div></details>
+`
+},
+
+/* ---------- 5. JĖGOS MOMENTAS ---------- */
+{
+id:'jegos-momentas',
+title:'Jėgos momentas',
+html:`
+<p>Ar jėga pasuks kūną, priklauso nuo dviejų dalykų: <b>jėgos didumo</b> ir <b>jos peties</b>. Abu šie dydžiai sujungiami į vieną – jėgos momentą.</p>
+
+<div class="formula-grid">
+  <div class="formula-card"><h4>Jėgos momentas</h4><div class="formula">[[ M = F * l ]]</div><p class="muted" style="margin:0;font-size:.9rem">F – jėga (N), l – petys (m)</p></div>
+  <div class="formula-card"><h4>Vienetas</h4><div class="formula">[[ [M] = 1 N * m ]]</div><p class="muted" style="margin:0;font-size:.9rem">niutonmetras (N·m)</p></div>
+</div>
+
+<div class="callout info"><span class="ico">📌</span><div><span class="co-title">Ką rodo jėgos momentas?</span><p>Jėgos momentas rodo <b>sukamąjį jėgos poveikį</b>. Kuo didesnis momentas, tuo stipriau jėga suka kūną. Momentas didėja didinant jėgą <b>arba</b> ilginant petį: tą patį sukimo efektą galima gauti maža jėga su ilgu pečiu arba didele jėga su trumpu pečiu.</p></div></div>
+
+<h3>Sukimosi kryptis</h3>
+<p>Momentas turi ir kryptį – jis gali sukti kūną <b>pagal laikrodžio rodyklę</b> arba <b>prieš laikrodžio rodyklę</b>. Skaičiuojant uždavinius patogu laikyti, kad vienos krypties momentai yra teigiami, o kitos – neigiami:</p>
+<div class="formula-card" style="text-align:center"><div class="formula">[[ M_pries = M_pagal ]] → kūnas pusiausvyroje</div></div>
+
+<div class="grid-3">
+  <div class="mini-card"><h4>M_pries &gt; M_pagal</h4><p>Kūnas suksis <b>prieš</b> laikrodžio rodyklę.</p></div>
+  <div class="mini-card"><h4>M_pries &lt; M_pagal</h4><p>Kūnas suksis <b>pagal</b> laikrodžio rodyklę.</p></div>
+  <div class="mini-card"><h4>M_pries = M_pagal</h4><p>Momentai kompensuoja vienas kitą – kūnas <b>nesisuks</b> (pusiausvyra).</p></div>
+</div>
+
+<div class="figure">${FIGS.pmLever}<div class="fig-caption">Svertas su dviem jėgomis. Kiekviena jėga turi savo petį, matuojamą nuo atramos taško O iki jėgos veikimo linijos.</div></div>
+
+<h3>Pavyzdžiai</h3>
+<ol class="steps">
+  <li><b>Durų rankena:</b> 20 N jėga, petys 0,8 m → M = 20 · 0,8 = <b>16 N·m</b>.</li>
+  <li><b>Veržliaraktis:</b> 40 N jėga, petys 0,25 m → M = 40 · 0,25 = <b>10 N·m</b>. Padvigubinus raktą, tos pačios jėgos momentas būtų jau 20 N·m.</li>
+  <li><b>Užduotis iš sąsiuvinio:</b> viena jėgų grupė kūną suka viena kryptimi ir jos momentų suma M₁ = 5 · 3 = 15 N·m, kita grupė – priešinga kryptimi, ir jos suma M₂ + M₃ = 3 · 3 + 2 · 2 = 13 N·m. Kadangi 15 &gt; 13, kūnas suksis <b>ta kryptimi, kurios momentų suma didesnė</b>. Jei abi sumos būtų lygios (13 = 13), kūnas būtų pusiausvyroje ir nesuktų.</li>
+</ol>
+
+<div class="callout tip"><span class="ico">💡</span><div><span class="co-title">Kaip spręsti „plokštelės“ užduotį</span><p>Kai paveiksle plokštelė gali suktis apie tašką O ir ją veikia jėga F: 1) nubrėžk jėgos veikimo liniją; 2) rask statmenį nuo O; 3) pažiūrėk, į kurią pusę jėga suktų plokštelę; 4) jei petys 0 (jėga eina per O), plokštelė <b>nesisuks</b>.</p></div></div>
+
+<details class="reveal"><summary>Pasitikrink: kodėl ilgu veržliarakčiu atsukti užrūdijusią veržlę lengviau?</summary><div><p>Nes ilgesnis raktas – ilgesnis petys. Kadangi [[ M = F * l ]], tas pats 30 N jėgos momentas su 0,5 m pečiu yra 15 N·m, o su 0,25 m pečiu – tik 7,5 N·m. Ilgesniu raktu sukuriamas dvigubai didesnis sukimo momentas.</p></div></details>
+`
+},
+
+
+/* ---------- 6. SVERTAS ---------- */
+{
+id:'svertas',
+title:'Svertas: dvipetis ir vienpetis',
+html:`
+<p><b>Svertas</b> – tai kietas kūnas, kuris gali suktis apie įtvirtintą ašį arba atramos tašką. Svertas – pats seniausias ir dažniausiai sutinkamas paprastasis mechanizmas: juo naudojosi ir piramidžių statytojai, ir šiandieniniai meistrai.</p>
+
+<div class="figure">${FIGS.pmLeverTypes}<div class="fig-caption">Kairėje – dvipetis svertas (atramos taškas tarp jėgų), dešinėje – vienpetis svertas (atramos taškas viename gale, abi jėgos veikia toje pačioje pusėje).</div></div>
+
+<div class="grid-2">
+  <div class="mini-card"><h4>Dvipetis svertas</h4><p>Atramos taškas yra <b>tarp</b> jėgų. Jėgos veikia abiejose atramos taško pusėse. Pavyzdžiai: sūpynės, žirklės, ąsotis, svarstyklės, irklas, vairas (kai rankos abiejose pusėse).</p></div>
+  <div class="mini-card"><h4>Vienpetis svertas</h4><p>Atramos taškas yra <b>viename gale</b>, o abi jėgos (mūsų jėga ir krovinio svoris) veikia toje pačioje pusėje. Pavyzdžiai: laužtuvas, nagų žnyplės, riešutų spaustukas, plaktukas traukiant vinį, karutis, airys.</p></div>
+</div>
+
+<div class="callout info"><span class="ico">📌</span><div><span class="co-title">Ką svertas duoda?</span><p>Svertas leidžia <b>mažesne jėga įveikti didesnę</b> – jei mūsų jėga veikia ilgesniu pečiu. Bet už tai tenka „sumokėti“: ilgesnio peties galas nueina ilgesnį kelią. Svertas taip pat gali pakeisti jėgos kryptį.</p></div></div>
+
+<h3>Pavyzdžiai iš gyvenimo (ir ko nepraleisti)</h3>
+<table class="data-table">
+  <tr><th>Daiktas</th><th>Atramos taškas</th><th>Kas laimima</th></tr>
+  <tr><td>Žirklės</td><td>varžtas per vidurį</td><td>jėga: rankenos ilgesnės už ašmenis</td></tr>
+  <tr><td>Nagų žnyplės, riešutų spaustukas</td><td>vienas galas (sukasi apie ašelę)</td><td>jėga: rankenos ilgos, žandai trumpi</td></tr>
+  <tr><td>Laužtuvas</td><td>atrama po kroviniu</td><td>labai didelis jėgos laimėjimas</td></tr>
+  <tr><td>Plaktukas, traukiant vinį</td><td>plaktuko galvutės atrama</td><td>jėga: kotas ilgas, ištraukiama maža jėga</td></tr>
+  <tr><td>Karutis</td><td>ratas priekyje</td><td>patogumas: sunku kelti, lengva vežti</td></tr>
+  <tr><td>Sūpynės</td><td>sūpynių ašis</td><td>pusiausvyra: mažesnė masė sėdasi toliau</td></tr>
+  <tr><td>Irklas, airys</td><td>valties irklo laikiklis</td><td>jėga ir patogus judesys</td></tr>
+  <tr><td>Vairas</td><td>vairo velenas</td><td>jėga (rankos toli nuo ašies)</td></tr>
+  <tr><td>Durų rankena</td><td>vyriai</td><td>jėga: rankena toli nuo vyrių</td></tr>
+  <tr><td>Žandikauliai, koja (kaulas ir raumuo)</td><td>sąnarys</td><td>gamtos „svertas“ maža raumens jėga judina sunkų kūną</td></tr>
+</table>
+
+<div class="callout warn"><span class="ico">⚠️</span><div><span class="co-title">Nepainiok sverto ir svorio</span><p><b>Svertas</b> – tai įrankis (kūnas, kuris sukasi). <b>Svoris</b> (P = m·g) – tai jėga, kuria kūnas spaudžia atramą. Svertas turi petį ir atramos tašką; svoris – ne.</p></div></div>
+
+<details class="reveal"><summary>Pasitikrink: kodėl riešutų spaustukas vadinamas vienpečiu svertu?</summary><div><p>Nes jo atramos taškas (ašelė) yra viename gale, o ir mūsų rankos jėga, ir riešuto pasipriešinimas veikia toje pačioje ašelės pusėje. Rankenos pečius ilgas, o spaustuko žandų – trumpas, todėl laimima jėga.</p></div></details>
+`
+},
+
+/* ---------- 7. SVERTO TAISYKLĖ ---------- */
+{
+id:'sverto-taisykle',
+title:'Sverto taisyklė',
+html:`
+<p>Svertas yra pusiausvyroje tada, kai jį veikiančios jėgos yra <b>atvirkščiai proporcingos jų pečiams</b>. Trumpai: kiek kartų ilgesnis petys, tiek kartų mažesnė jėga.</p>
+
+<div class="formula-grid">
+  <div class="formula-card"><h4>Sverto taisyklė</h4><div class="formula">[[ F_1 * l_1 = F_2 * l_2 ]]</div><p class="muted" style="margin:0;font-size:.9rem">F₁, F₂ – jėgos, l₁, l₂ – jų pečiai</p></div>
+  <div class="formula-card"><h4>Jėgų ir pečių santykis</h4><div class="formula">[[ F_1 / F_2 = l_2 / l_1 ]]</div><p class="muted" style="margin:0;font-size:.9rem">didesnė jėga – trumpesnis petys</p></div>
+  <div class="formula-card"><h4>Laimėjimas jėga</h4><div class="formula">[[ F_2 = F_1 * l_1 / l_2 ]]</div><p class="muted" style="margin:0;font-size:.9rem">kai reikia rasti nežinomą jėgą</p></div>
+</div>
+
+<div class="callout info"><span class="ico">📌</span><div><span class="co-title">Ką reiškia „pusiausvyra“?</span><p>Kai svertas pusiausvyroje, jo momentai kompensuoja vienas kitą: [[ M_1 = M_2 ]]. Tai ta pati taisyklė, tik užrašyta per jėgos momentą. Jei viena pusė didesnė – svertas suksis į tą pusę.</p></div></div>
+
+<h3>Pavyzdys su skaičiais</h3>
+<div class="card">
+<p>Svertą viename gale veikia 5 N, kitame – 20 N jėga. Trumpesnysis petys (prie didesnės jėgos) yra 40 cm. Rask ilgesnįjį petį ir visą sverto ilgį.</p>
+${rd(['l_1','l'],['F_1 = 5 N','F_2 = 20 N','l_2 = 40 cm = 0,4 m'])}
+<ol class="steps">
+  <li>Didesnę jėgą atitinka trumpesnis petys, todėl l₂ = 0,4 m.</li>
+  <li>[[ F_1 * l_1 = F_2 * l_2 ]] → [[ 5 * l_1 = 20 * 0,4 = 8 ]]</li>
+  <li>[[ l_1 = 8 / 5 = 1,6 m ]]</li>
+  <li>Visas sverto ilgis: [[ l = l_1 + l_2 = 1,6 + 0,4 = 2,0 m ]]</li>
+</ol>
+<p class="rd-ans"><b>Ats.:</b> l₁ = 1,6 m, visas sverto ilgis – 2,0 m. Patikrinimas: 5 · 1,6 = 8 N·m ir 20 · 0,4 = 8 N·m – momentai lygūs.</p>
+</div>
+
+<h3>Dar vienas pavyzdys</h3>
+<div class="card">
+<p>Pusiausvyrą svertą viename gale veikia 6 N, kitame – 18 N jėga. Ilgesnysis petys 120 cm. Koks trumpesnysis petys ir koks visas sverto ilgis?</p>
+${rd(['l_2','l'],['F_1 = 6 N','l_1 = 120 cm = 1,2 m','F_2 = 18 N'])}
+<ol class="steps">
+  <li>Mažesnė jėga turi ilgesnį petį, todėl l₁ = 1,2 m.</li>
+  <li>[[ l_2 = (F_1 * l_1) / F_2 = (6 * 1,2) / 18 = 0,4 m ]]</li>
+  <li>Visas ilgis: [[ l = 1,2 + 0,4 = 1,6 m ]]</li>
+</ol>
+<p class="rd-ans"><b>Ats.:</b> l₂ = 0,4 m (40 cm), visas sverto ilgis 1,6 m.</p>
+</div>
+
+<details class="reveal"><summary>Pasitikrink: svertas pusiausvyroje. Kairysis petys 30 cm, jį veikia 60 N. Dešinįjį petį veikia 90 N. Koks dešinysis petys?</summary><div><p>60 · 0,3 = 90 · l₂, todėl l₂ = 18 / 90 = <b>0,2 m = 20 cm</b>. Didesnė jėga visada turi trumpesnį petį – pastebėk, kad 90 N veikia 20 cm, o 60 N – 30 cm.</p></div></details>
+
+<details class="reveal"><summary>Pasitikrink: ką reikia daryti, kad 400 N svorį pakeltum 100 N jėga?</summary><div><p>Jėgą reikia sumažinti 4 kartus, todėl mūsų petys turi būti 4 kartus ilgesnis už krovinio petį: l₁ / l₂ = 400/100 = 4. Pavyzdžiui, krovinio petys 0,3 m, mūsų – 1,2 m. Bet tada mūsų galas nueis 4 kartus ilgesnį kelią – darbo nelaimėta.</p></div></details>
+`
+},
+
+/* ---------- 8. PUSIAUSVYRA IR MASĖS CENTRAS ---------- */
+{
+id:'pusiausvyra',
+title:'Kūno pusiausvyra: pastovioji, nepastovioji, indiferentinė',
+html:`
+<p>Kai kūnas „stovi“ arba „virsta“, kalbame apie pusiausvyrą. Tai dažnas kontrolinio darbo klausimas: reikia atpažinti, kokia pusiausvyra pavaizduota paveikslėlyje.</p>
+
+<div class="grid-3">
+  <div class="mini-card"><h4>Pastovioji pusiausvyra</h4><p>Kūną truputį pastūmus, jis <b>grįžta</b> į pradinę padėtį. Masės centras yra žemai, o atramos plotas – platus. Pavyzdžiai: ant stalo gulintis kubas, sunkiasvorė lėlė, kojomis stovintis žmogus, pastatyta statinė.</p></div>
+  <div class="mini-card"><h4>Nepastovioji pusiausvyra</h4><p>Kūną truputį pastūmus, jis <b>dar labiau nutolsta</b> nuo pradinės padėties ir nuvirsta. Masės centras aukštai, atramos plotas mažas. Pavyzdžiai: ant smailaus galo pastatytas pieštukas, ant piršto laikoma liniuotė, aukštas vazas ant siauro pagrindo.</p></div>
+  <div class="mini-card"><h4>Indiferentinė (abejinga) pusiausvyra</h4><p>Kūną pastūmus, jis <b>lieka</b> naujoje padėtyje – nei grįžta, nei nuvirsta. Pavyzdžiai: ant horizontalaus stalo gulintis rutulys, ašį turintis ratas, kuris gali suktis į bet kurią pusę.</p></div>
+</div>
+
+<div class="callout info"><span class="ico">🧠</span><div><span class="co-title">Kaip atskirti per 5 sekundes</span><p>Įsivaizduok, kad kūną truputį pastūmei. <b>Grįžta</b> → pastovioji. <b>Virsta toliau</b> → nepastovioji. <b>Lieka kaip buvęs</b> → indiferentinė. Paveiksle su kūgiu: stovi ant pagrindo – pastovioji, stovi ant smaigalio – nepastovioji, guli ant šono – indiferentinė.</p></div></div>
+
+<h3>Masės centras ir atramos plotas</h3>
+<p>Kūnas stovi stabiliai, jei <b>sunkio jėgos veikimo linija</b> (vertikali linija nuo masės centro) eina <b>per atramos plotą</b>. Kuo žemiau masės centras ir kuo platesnis atramos plotas, tuo pusiausvyra pastovesnė.</p>
+
+<table class="data-table">
+  <tr><th>Situacija</th><th>Pusiausvyros rūšis</th><th>Kodėl</th></tr>
+  <tr><td>Spintoje kabantys rūbai</td><td>pastovioji</td><td>masės centras žemai, kabo stabiliai</td></tr>
+  <tr><td>Ant lyno vaikštantis akrobatas</td><td>nepastovioji (nuolat koreguojama)</td><td>atramos plotas – vos keli centimetrai</td></tr>
+  <tr><td>Gulintis žmogus ant žemės</td><td>pastovioji</td><td>labai platus atramos plotas</td></tr>
+  <tr><td>Ant stalo pastatytas pieštukas</td><td>nepastovioji</td><td>atramos plotas beveik taškas</td></tr>
+  <tr><td>Supamoji kėdė pakabinta</td><td>pastovioji</td><td>masės centras žemiau pakabinimo taško</td></tr>
+  <tr><td>Namo durys</td><td>indiferentinė (sukimosi atžvilgiu)</td><td>sukasi apie vyrius ir gali likti bet kurioje padėtyje</td></tr>
+  <tr><td>Ant sienos pakabintas paveikslas</td><td>pastovioji</td><td>kabo ant vinių, sunkio linija eina per pakabinimo tašką</td></tr>
+  <tr><td>Dviračio ratas, laisvai sukantis aplink ašį</td><td>indiferentinė</td><td>bet kokia sukimosi padėtis lygiavertė</td></tr>
+</table>
+
+<div class="callout tip"><span class="ico">🛹</span><div><span class="co-title">Kodėl riedlentėje reikia pasilenkti?</span><p>Važiuodamas riedlente žmogus pasilenkia ir pritūpia, kad <b>masės centras būtų žemiau</b> ir virš lentos. Tada pusiausvyra pastovesnė, ir net mažas kūno pasvirimas krentant atsilaiko. Tas pats principas kaip su sunkvežimiu: kuo aukščiau krovinys, tuo lengviau mašina apvirsta.</p></div></div>
+
+<details class="reveal"><summary>Pasitikrink: kodėl aukštas autobusas virsta lengviau, nei žemas sportinis automobilis?</summary><div><p>Nes autobuso masės centras yra daug aukščiau. Posūkyje sunkio jėgos veikimo linija greičiau išeina už ratų atramos ploto, todėl autobusas apvirsta. Žemo sportinio automobilio masės centras arti žemės, todėl jis išlaiko daug didesnį posūkio pagreitį.</p></div></details>
+`
+},
+
+/* ---------- 9. SKRIDINYS ---------- */
+{
+id:'skridinys',
+title:'Skridinys: nejudamasis ir kilnojamasis',
+html:`
+<p><b>Skridinys</b> – tai ant ašies užmautas ratukas su grioveliu, per kurį pervedama virvė ar lynas. Skridinys keičia jėgos kryptį ir (arba) jos didumą – viskas priklauso nuo to, ar jis pritvirtintas, ar juda kartu su kroviniu.</p>
+
+<div class="fig-row">
+  <figure>${FIGS.pmPulleyFixed}<figcaption>Nejudamasis skridinys</figcaption></figure>
+  <figure>${FIGS.pmPulleyMovable}<figcaption>Kilnojamasis skridinys</figcaption></figure>
+</div>
+
+<div class="grid-2">
+  <div class="mini-card"><h4>Nejudamasis skridinys</h4>
+    <p>Ašis įtvirtinta, skridinys nekyla ir neleidžiasi. Jis <b>jėgos nelaimi</b>, tik pakeičia jos kryptį.</p>
+    <p><b>F = P</b> (idealiu atveju), o kelias toks pat: <b>s = h</b>.</p>
+    <p>Pavyzdžiai: šulinio kablys, vėliavos keltuvas, statybininko virvė per siją, užuolaidų karnizas.</p>
+  </div>
+  <div class="mini-card"><h4>Kilnojamasis skridinys</h4>
+    <p>Ašis neįtvirtinta – skridinys kyla ir leidžiasi kartu su kroviniu. Jis <b>laimi jėgą 2 kartus</b>, bet kelias pailgėja 2 kartus, o jėgos kryptis nesikeičia.</p>
+    <p><b>F = P / 2</b>, o virvės reikia <b>s = 2h</b>.</p>
+    <p>Pavyzdžiai: statybinis keltuvas, krovinio kėlimas į pastato aukštą, automobilio vilkimas per skridinį.</p>
+  </div>
+</div>
+
+<div class="callout info"><span class="ico">📌</span><div><span class="co-title">Iš kur atsiranda „pusė“?</span><p>Kilnojamąjį skridinį su kroviniu laiko <b>du virvės ruožai</b> – po vieną iš abiejų pusių. Krovinio svoris pasiskirsto jiems per pusę, todėl vieną virvės galą reikia traukti tik puse svorio. Bet kad krovinys pakiltų 1 m, abu ruožai turi sutrumpėti po 1 m – todėl ištraukti reikia 2 m virvės.</p></div></div>
+
+<h3>Pavyzdžiai</h3>
+<div class="card">
+<p>2,5 m ilgio nuožulnia lenta ritinama 1000 N svorio statinė, stumiant 200 N jėga. Į kokį aukštį buvo užstumta statinė?</p>
+${rd(['h'],['l = 2,5 m','P = 1000 N','F = 200 N'])}
+<ol class="steps">
+  <li>[[ F * l = P * h ]] → [[ 200 * 2,5 = 1000 * h = 500 ]]</li>
+  <li>[[ h = 500 / 1000 = 0,5 m ]]</li>
+</ol>
+<p class="rd-ans"><b>Ats.:</b> h = 0,5 m. Laimėjimas jėga – 5 kartus.</p>
+</div>
+
+<div class="card">
+<p>300 N statinę reikia užritinti ant 1 m aukščio pakylos, o stumiama 50 N jėga. Kokio ilgio lenta reikia?</p>
+${rd(['l'],['P = 300 N','h = 1 m','F = 50 N'])}
+<ol class="steps">
+  <li>[[ l = (P * h) / F = (300 * 1) / 50 = 6 m ]]</li>
+  <li>Patikrinimas: laimėjimas 6 kartus, 300 / 6 = 50 N – sutampa.</li>
+</ol>
+<p class="rd-ans"><b>Ats.:</b> l = 6 m.</p>
+</div>
+
+<details class="reveal"><summary>Pasitikrink: ar galima nejudamuoju skridiniu pakelti 500 N krovinį 100 N jėga?</summary><div><p>Ne. Nejudamasis skridinys jėgos nelaimi – reikės 500 N jėgos. Jis tik leidžia traukti žemyn, o ne kelti tiesiai. Norint laimėti jėgą, reikia kilnojamojo skridinio arba jų sistemos.</p></div></details>
+
+<details class="reveal"><summary>Pasitikrink: ką daryti, jei reikia ir laimėti jėgą, ir traukti patogia kryptimi?</summary><div><p>Sujungti abu skridinius: kilnojamąjį (jis laimi jėgą 2 kartus) ir nejudamąjį (jis pakeičia kryptį). Toks derinys vadinamas skridinių sistema, o sudėtingesnė – <b>polispastu</b>.</p></div></details>
+`
+},
+
+/* ---------- 10. POLISPASTAS IR TRINTIS ---------- */
+{
+id:'polispastas',
+title:'Skridinių sistemos (polispastas) ir trintis',
+html:`
+<p>Vienas kilnojamasis skridinys jėgą sumažina 2 kartus. Jei sujungsime kelis, jėgą galima sumažinti daug kartų – taip veikia kranai, keltuvai ir sporto salės treniruokliai. Tokia sistema vadinama <b>polispastu</b>.</p>
+
+<div class="callout info"><span class="ico">📌</span><div><span class="co-title">Taisyklė</span><p>Jei sistema turi <b>n</b> kilnojamųjų skridinių, jėga sumažėja tiek kartų: [[ F = P / (2 * n) ]], o virvės tenka ištraukti [[ s = 2 * n * h ]]. Kitas būdas: suskaičiuok, kiek virvės ruožų laiko krovinį – jėga mažėja būtent tiek kartų.</p></div></div>
+
+<h3>Skaičiuojame su trintimi</h3>
+<p>Realiuose mechanizmuose visada yra trintis ir pačių skridinių svoris. Tada reikia didesnės jėgos, negu rodo ideali formulė:</p>
+<div class="formula-card" style="text-align:center"><div class="formula">[[ F = P / 2 + F_tr ]]</div></div>
+
+<h3>Pavyzdys su trintimi</h3>
+<div class="card">
+<p>Kilnojamuoju skridiniu keliamas krovinys. Traukimo jėga 100 N, krovinio svoris 165 N, paties skridinio svoris 20 N. Kokia trinties jėga?</p>
+${rd(['F_tr'],['F = 100 N','P_1 = 165 N','P_2 = 20 N'])}
+<ol class="steps">
+  <li>Bendras svoris: [[ P = P_1 + P_2 = 165 + 20 = 185 N ]]</li>
+  <li>Ideali jėga be trinties: [[ P / 2 = 92,5 N ]]</li>
+  <li>[[ F_tr = F - P / 2 = 100 - 92,5 = 7,5 N ]]</li>
+</ol>
+<p class="rd-ans"><b>Ats.:</b> F<sub>tr</sub> = 7,5 N.</p>
+</div>
+
+<div class="callout warn"><span class="ico">⚠️</span><div><span class="co-title">Nepamiršk skridinio svorio</span><p>Kai uždavinyje duotas ir skridinio svoris, jį reikia pridėti prie krovinio svorio: P = P₁ + P₂. Tik tada formulė F = P/2 duos teisingą atsakymą.</p></div></div>
+
+<h3>Kur tai naudojama</h3>
+<ul>
+  <li><b>Kranai</b> – kablys su keletu skridinių, todėl krano variklis gali kelti dešimčių tonų krovinius.</li>
+  <li><b>Statybiniai keltuvai</b> – kilnojamieji skridiniai ant stogo krašto.</li>
+  <li><b>Burlaivių takelažas</b> – daugybė skridinių burėms valdyti.</li>
+  <li><b>Sporto salėje</b> – blokiniai treniruokliai, kuriuose svoris „lengvėja“.</li>
+  <li><b>Gelbėjimo įranga, alpinizmas</b> – skridinių sistemos kelti žmogui.</li>
+</ul>
+
+<details class="reveal"><summary>Pasitikrink: sistema turi 2 kilnojamuosius skridinius. 400 N krovinį keliame kokia jėga?</summary><div><p>F = P / (2 · n) = 400 / 4 = <b>100 N</b>. Tačiau virvės reikės ištraukti 4 kartus daugiau, negu krovinys pakils: pakėlus 1 m, reikės 4 m virvės.</p></div></details>
+`
+},
+
+/* ---------- 11. NUOŽULNIOJI PLOKŠTUMA ---------- */
+{
+id:'nuozulnioji-plokstuma',
+title:'Nuožulnioji plokštuma',
+html:`
+<p><b>Nuožulnioji plokštuma</b> – tai pasvirusi plokštuma, kuria krovinys keliamas ne stačiai aukštyn, o nuožulniu keliu. Kuo ilgesnė plokštuma tame pačiame aukštyje, tuo mažesnės jėgos reikia – bet tuo ilgesnį kelią tenka nueiti.</p>
+
+<div class="figure">${FIGS.pmIncline}<div class="fig-caption">Nuožulnioji plokštuma: l – plokštumos ilgis, h – aukštis, P – krovinio svoris, F – jėga, kuria traukiama išilgai plokštumos. Idealiu atveju (be trinties) F · l = P · h.</div></div>
+
+<div class="formula-grid">
+  <div class="formula-card"><h4>Nuožulniosios plokštumos taisyklė</h4><div class="formula">[[ F * l = P * h ]]</div><p class="muted" style="margin:0;font-size:.9rem">F – traukimo jėga, l – ilgis, P – svoris, h – aukštis</p></div>
+  <div class="formula-card"><h4>Traukimo jėga</h4><div class="formula">[[ F = P * h / l ]]</div><p class="muted" style="margin:0;font-size:.9rem">kai žinomas svoris, aukštis ir ilgis</p></div>
+  <div class="formula-card"><h4>Laimėjimas jėga</h4><div class="formula">[[ l / h ]]</div><p class="muted" style="margin:0;font-size:.9rem">tiek kartų mažesnė jėga (pvz., 6 m / 1 m = 6 kartus)</p></div>
+</div>
+
+<div class="callout info"><span class="ico">📌</span><div><span class="co-title">Kampas</span><p>Jei žinomas plokštumos pasvirimo kampas α, aukštį galima rasti taip: [[ h = l * sin alpha ]]. Pavyzdžiui, 10 m ilgio plokštuma, pakreipta 30° kampu: h = 10 · 0,5 = 5 m. Tada A = P · h = 1000 · 5 = 5000 J.</p></div></div>
+
+<h3>Pavyzdžiai</h3>
+<div class="card">
+<p>2,5 m ilgio nuožulnia lenta ritinama 1000 N svorio statinė, stumiant 200 N jėga. Į kokį aukštį buvo užstumta statinė?</p>
+${rd(['h'],['l = 2,5 m','P = 1000 N','F = 200 N'])}
+<ol class="steps">
+  <li>[[ F * l = P * h ]] → [[ 200 * 2,5 = 1000 * h = 500 ]]</li>
+  <li>[[ h = 500 / 1000 = 0,5 m ]]</li>
+</ol>
+<p class="rd-ans"><b>Ats.:</b> h = 0,5 m. Laimėjimas jėga – 5 kartus.</p>
+</div>
+
+<div class="card">
+<p>300 N statinę reikia užritinti ant 1 m aukščio pakylos, o stumiama 50 N jėga. Kokio ilgio lenta reikia?</p>
+${rd(['l'],['P = 300 N','h = 1 m','F = 50 N'])}
+<ol class="steps">
+  <li>[[ l = (P * h) / F = (300 * 1) / 50 = 6 m ]]</li>
+  <li>Patikrinimas: laimėjimas 6 kartus, 300 / 6 = 50 N – sutampa.</li>
+</ol>
+<p class="rd-ans"><b>Ats.:</b> l = 6 m.</p>
+</div>
+
+<div class="callout tip"><span class="ico">🏔️</span><div><span class="co-title">Kalnų kelias serpentinas</span><p>Kodėl į kalną kelias vingiuoja? Nes taip pailginamas kelias (l) tame pačiame aukštyje (h), todėl mažėja jėga, kurios reikia automobiliui lipti. Tas pats principas kaip su rampa – tik gamtoje.</p></div></div>
+
+<h3>Kur dar naudojama</h3>
+<ul>
+  <li><b>Rampa</b> į sandėlį, <b>pandusas</b> neįgaliojo vežimėliui, įvažiavimas į garažą.</li>
+  <li><b>Serpentinas</b> kalnuose, kopėčios (laiptai – mažos nuožulniosios plokštumos).</li>
+  <li><b>Pleištas</b> (kirvis, peilis, vinis) – du nuožulnieji paviršiai, sujungti smaile.</li>
+  <li><b>Sraigtas</b> (varžtas, domkratas) – nuožulnioji plokštuma, apvyniota apie cilindrą.</li>
+</ul>
+
+<details class="reveal"><summary>Pasitikrink: kodėl sunkų lagaminą lengviau įtempti į autobusą, kai yra pandusas?</summary><div><p>Nes pandusas – nuožulnioji plokštuma. Kuo ilgesnis pandusas tame pačiame aukštyje, tuo mažesnė jėga reikalinga: [[ F = P * h / l ]]. Už tai lagaminą reikia tempti ilgesnį kelią – darbo kiekis nesikeičia.</p></div></details>
+`
+},
+
+
+/* ---------- 12. AUKSINĖ MECHANIKOS TAISYKLĖ ---------- */
+{
+id:'auksine-taisykle',
+title:'Auksinė mechanikos taisyklė',
+html:`
+<p>Iš visų paprastųjų mechanizmų išplaukia viena labai svarbi išvada, kurią fizikai vadina <b>auksine mechanikos taisykle</b>:</p>
+
+<div class="callout success"><span class="ico">🏆</span><div><span class="co-title">Auksinė mechanikos taisyklė</span><p><b>Nė vienas paprastasis mechanizmas neduoda laimėjimo darbe.</b> Kiek kartų laimima jėga, tiek pat kartų pralaimima keliu – ir atvirkščiai. Todėl atliekamas darbas išlieka toks pat (idealiu atveju): [[ A_1 = A_2 ]], arba [[ F_1 * s_1 = F_2 * s_2 ]].</p></div></div>
+
+<h3>Kaip tai atrodo konkrečiai</h3>
+<table class="data-table">
+  <tr><th>Mechanizmas</th><th>Ką laimima</th><th>Ką pralaimima</th></tr>
+  <tr><td>Kilnojamasis skridinys</td><td>jėga 2 kartus</td><td>kelias 2 kartus ilgesnis</td></tr>
+  <tr><td>Svertas su 4 kartus ilgesniu pečiu</td><td>jėga 4 kartus</td><td>mūsų galas nueina 4 kartus ilgesnį kelią</td></tr>
+  <tr><td>Nuožulnioji plokštuma (l = 6 m, h = 1 m)</td><td>jėga 6 kartus</td><td>krovinį tenka tempti 6 m, o ne 1 m</td></tr>
+  <tr><td>Nejudamasis skridinys</td><td>jėgos kryptį</td><td>nieko (jėga ir kelias nesikeičia)</td></tr>
+</table>
+
+<div class="callout info"><span class="ico">📌</span><div><span class="co-title">Kodėl taip yra?</span><p>Darbas priklauso nuo jėgos ir kelio sandaugos. Jei mechanizmas jėgą sumažina, jis tą patį „sukimo“ ar „kėlimo“ efektą turi paskirstyti ilgesniam keliui. Energija negali atsirasti iš nieko – todėl darbo laimėti neįmanoma.</p></div></div>
+
+<h3>Klausimas, kuris dažnai pasitaiko teste</h3>
+<div class="grid-2">
+  <div class="mini-card"><h4>„Kiek darbo galima laimėti skridiniais?“</h4><p><b>Nė kiek.</b> Skridinys gali sumažinti jėgą arba pakeisti kryptį, bet darbo kiekis išlieka tas pats (realiai net šiek tiek didesnis dėl trinties).</p></div>
+  <div class="mini-card"><h4>„Kiek darbo galima laimėti svertu?“</h4><p><b>Nė kiek.</b> Svertas laimi jėgą, bet pralaimi kelią. Darbas = jėga × kelias – jis nesikeičia.</p></div>
+</div>
+
+<h3>Pavyzdys</h3>
+<div class="card">
+<p>Svertu 200 N svorį pakeliame 0,5 m. Mūsų petys 4 kartus ilgesnis už krovinio petį. Kokia jėga reikia ir kiek darbo atliekame?</p>
+${rd(['F','s_1','A'],['P = 200 N','h = 0,5 m','l_1 / l_2 = 4'])}
+<ol class="steps">
+  <li>Jėga: [[ F = P / 4 = 50 N ]]</li>
+  <li>Mūsų galas nusileidžia 4 kartus ilgesnį kelią: [[ s_1 = 4 * 0,5 = 2 m ]]</li>
+  <li>Darbas su svertu: [[ A = F * s_1 = 50 * 2 = 100 J ]]</li>
+  <li>Tiesiogiai keliant: [[ A = P * h = 200 * 0,5 = 100 J ]] – tas pats darbas!</li>
+</ol>
+<p class="rd-ans"><b>Ats.:</b> F = 50 N, A = 100 J. Laimėta jėga, bet ne darbu.</p>
+</div>
+
+<div class="callout warn"><span class="ico">⚠️</span><div><span class="co-title">Realiuose mechanizmuose</span><p>Dėl trinties ir mechanizmo dalių svorio atliekamas darbas būna <b>didesnis</b> už naudingą, todėl naudingumo koeficientas visada mažesnis už 100 %. Auksinė taisyklė galioja idealiu atveju.</p></div></div>
+
+<details class="reveal"><summary>Pasitikrink: jei kilnojamuoju skridiniu jėgą sumažinome 2 kartus, ar darbas sumažėjo 2 kartus?</summary><div><p>Ne. Darbas liko toks pat: jėga sumažėjo 2 kartus, bet virvės ištraukėme 2 kartus daugiau. Todėl A = F · s nesikeičia.</p></div></details>
+`
+},
+
+/* ---------- 13. NAUDINGUMO KOEFICIENTAS ---------- */
+{
+id:'naudingumo-koeficientas',
+title:'Naudingumo koeficientas',
+html:`
+<p>Realiuose įrenginiuose dalis darbo „pražūva“ trinčiai, mechanizmo dalių svoriui kelti ir kitiems nuostoliams. Todėl skiriami du darbai: naudingas ir visas.</p>
+
+<div class="grid-2">
+  <div class="mini-card"><h4>Naudingas darbas (A_n)</h4><p>Darbas, kurį <b>reikia</b> atlikti tikslui pasiekti – pvz., pakelti krovinį: [[ A_n = P * h ]]. Tai darbas, kuris „eina į reikalą“.</p></div>
+  <div class="mini-card"><h4>Visas darbas (A_v)</h4><p>Darbas, kurį atlieka mūsų (arba variklio) jėga, veikianti mechanizmą: [[ A_v = F * l ]]. Jame jau yra ir nuostoliai.</p></div>
+</div>
+
+<div class="formula-grid">
+  <div class="formula-card"><h4>Naudingumo koeficientas</h4><div class="formula">[[ eta = A_n / A_v * 100 % ]]</div><p class="muted" style="margin:0;font-size:.9rem">η (eta) – neturi matavimo vieneto</p></div>
+  <div class="formula-card"><h4>Naudingas darbas</h4><div class="formula">[[ A_n = P * h ]]</div><p class="muted" style="margin:0;font-size:.9rem">P – krovinio svoris, h – kėlimo aukštis</p></div>
+  <div class="formula-card"><h4>Visas darbas</h4><div class="formula">[[ A_v = F * l ]]</div><p class="muted" style="margin:0;font-size:.9rem">F – traukimo jėga, l – nueitas kelias</p></div>
+</div>
+
+<div class="callout info"><span class="ico">📌</span><div><span class="co-title">Kodėl η visada mažesnis už 100 %?</span><p>Nes visas darbas visada didesnis už naudingą: [[ A_n < A_v ]]. Skirtumą sudaro darbas, atliktas įveikiant trintį, ir darbas, skirtas paties mechanizmo dalims pakelti. Todėl <b>0 % &lt; η &lt; 100 %</b>, arba 0 &lt; η &lt; 1.</p></div></div>
+
+<h3>Pavyzdys su nuožulniąja plokštuma</h3>
+<div class="card">
+<p>5 m ilgio ir 2 m aukščio nuožulniąja plokštuma keliamas 100 kg krovinys, traukiant 560 N jėga. Koks plokštumos naudingumo koeficientas?</p>
+${rd(['η'],['l = 5 m','h = 2 m','m = 100 kg','F = 560 N','g = 10 m/s²'])}
+<ol class="steps">
+  <li>Krovinio svoris: [[ P = m * g = 100 * 10 = 1000 N ]]</li>
+  <li>Naudingas darbas: [[ A_n = P * h = 1000 * 2 = 2000 J ]]</li>
+  <li>Visas darbas: [[ A_v = F * l = 560 * 5 = 2800 J ]]</li>
+  <li>[[ eta = (A_n / A_v) ]] · 100 % = 2000 / 2800 · 100 % = 71,4 %</li>
+</ol>
+<p class="rd-ans"><b>Ats.:</b> η = 71,4 %. 800 J „suvalgė“ trintis – kuo didesnis η, tuo mažiau energijos prarandama.</p>
+</div>
+
+<div class="card">
+<p>Krovinys, kurio masė 30 kg, keliamas 2 m aukščio, 4 m ilgio nuožulniąja plokštuma, traukiant 450 N jėga.</p>
+${rd(['η'],['m = 30 kg','h = 2 m','l = 4 m','F = 450 N','g = 10 m/s²'])}
+<ol class="steps">
+  <li>[[ P = 30 * 10 = 300 N ]]</li>
+  <li>[[ A_n = 300 * 2 = 600 J ]]</li>
+  <li>[[ A_v = 450 * 4 = 1800 J ]]</li>
+  <li>[[ eta = (600 / 1800) ]] · 100 % = 33,3 % (arba 1/3)</li>
+</ol>
+<p class="rd-ans"><b>Ats.:</b> η ≈ 33,3 %.</p>
+</div>
+
+<div class="callout tip"><span class="ico">💡</span><div><span class="co-title">Naudingumo koeficientas su skridiniu</span><p>Kai krovinys keliamas skridiniu, naudingas darbas vis tiek yra P · h, o visas darbas – traukimo jėga F kartų ištrauktos virvės ilgis l. Pavyzdžiui, kilnojamuoju skridiniu: h = 2 m, l = 4 m.</p></div></div>
+
+<details class="reveal"><summary>Pasitikrink: ar η gali būti didesnis už 100 %?</summary><div><p>Ne. Jei η &gt; 100 %, išeitų, kad mechanizmas sukuria energijos daugiau, nei gauna – tai prieštarauja energijos tvermės dėsniui. Toks atsakymas uždavinyje beveik visada reiškia skaičiavimo klaidą (dažniausiai sumaišyti A_n ir A_v).</p></div></details>
+`
+},
+
+/* ---------- 14. KAIP ATPAŽINTI MECHANIZMĄ ---------- */
+{
+id:'kaip-atpazinti',
+title:'Kaip atpažinti mechanizmą: daiktai ir atsakymai',
+html:`
+<p>Kontrolinio darbo pirmoji užduotis dažnai skamba taip: „Nurodykite, kokio paprastojo mechanizmo principu veikia…“ Toliau išvardinti daiktai ar reiškiniai. Ši lentelė padės atsakyti ne tik į tuos, kurie buvo tavo variante – pasitikrink visus, nes kituose variantuose sąrašas būna kitas.</p>
+
+<table class="data-table">
+  <tr><th>Daiktas ar reiškinys</th><th>Atsakymas</th><th>Paaiškinimas</th></tr>
+  <tr><td>Žirklės</td><td>dvipetis svertas</td><td>atramos taškas (varžtas) tarp rankenų ir ašmenų</td></tr>
+  <tr><td>Karutis</td><td>vienpetis svertas</td><td>ratas – atrama priekyje, rankenos – ilgas petys</td></tr>
+  <tr><td>Laužtuvas</td><td>vienpetis svertas</td><td>atrama po kroviniu, ilga rankena</td></tr>
+  <tr><td>Nagų žnyplės, riešutų spaustukas</td><td>vienpetis svertas</td><td>ašelė viename gale, abi jėgos vienoje pusėje</td></tr>
+  <tr><td>Sūpynės, svarstyklės</td><td>dvipetis svertas</td><td>atrama per vidurį, jėgos abiejose pusėse</td></tr>
+  <tr><td>Durų rankena, vairas, čiaupas</td><td>ratas su ašimi</td><td>rankos jėga veikia dideliu spinduliu</td></tr>
+  <tr><td>Šulinio kablys, vėliavos keltuvas</td><td>nejudamasis skridinys</td><td>jėgos kryptis keičiama, jėga nelaimima</td></tr>
+  <tr><td>Liftas, keltuvas (su skridiniais)</td><td>skridinių sistema</td><td>kabinoje sumontuoti skridiniai, laimima jėga</td></tr>
+  <tr><td>Kranas</td><td>skridinių sistema ir svertas</td><td>strėlė – svertas, kablys – polispastas</td></tr>
+  <tr><td>Serpentino keliai kalnuose</td><td>nuožulnioji plokštuma</td><td>kelias pailginamas tam pačiam aukščiui</td></tr>
+  <tr><td>Rampa, pandusas, įvažiavimas</td><td>nuožulnioji plokštuma</td><td>krovinys keliamas nuožulniu keliu</td></tr>
+  <tr><td>Laiptai, kopėčios</td><td>nuožulnioji plokštuma</td><td>kiekvienas laiptelis – mažas aukščio pokytis</td></tr>
+  <tr><td>Peilis, kirvis, vinis, adata</td><td>pleištas</td><td>smailėjantis kūnas skiria medžiagą</td></tr>
+  <tr><td>Varžtas, domkratas, mėsos malūnėlis</td><td>sraigtas</td><td>nuožulnioji plokštuma, apvyniota apie cilindrą</td></tr>
+  <tr><td>Žandikauliai (kramtymas)</td><td>vienpetis svertas</td><td>sąnarys – atrama, raumuo – trumpas petys, dantys – ilgas</td></tr>
+  <tr><td>Irklas, airys, valties irklas</td><td>dvipetis svertas</td><td>irklavimo ašis tarp rankos ir vandens</td></tr>
+  <tr><td>Plaktukas, ištraukiantis vinį</td><td>vienpetis svertas</td><td>atrama ant plaktuko galvos, ilgas kotas</td></tr>
+  <tr><td>Dviračio pedalas</td><td>ratas su ašimi ir svertas</td><td>pedalo svirtis suka žvaigždutę</td></tr>
+  <tr><td>Vandens malūno ratas, vėjo malūno sparnai</td><td>svertas (ratas su ašimi)</td><td>ilgi pečiai sugauna jėgą</td></tr>
+  <tr><td>Bulvių skutimo peilis, konservų atidarytuvas</td><td>vienpetis svertas</td><td>rankena ilga, ašmenys trumpi</td></tr>
+  <tr><td>Žiebtuvėlio ratukas, kamštienos traukė</td><td>ratas su ašimi / sraigtas</td><td>sukant maža jėga, gaunamas didelis efektas</td></tr>
+</table>
+
+<div class="callout info"><span class="ico">🧭</span><div><span class="co-title">Kaip nuspręsti, jei daikto nežinai</span><p>Užduok sau tris klausimus: <b>1)</b> Ar daiktas turi <b>atramos tašką</b> (sukasi apie tašką)? → svertas. <b>2)</b> Ar jame yra <b>ratukas su virve</b>? → skridinys. <b>3)</b> Ar keliama <b>ne stačiai, o nuožulniai</b>? → nuožulnioji plokštuma (arba pleištas/sraigtas). Beveik visada bent vienas atsakymas tinka.</p></div></div>
+
+<details class="reveal"><summary>Pasitikrink: kodėl keltuvas vadinamas skridinių sistema, o ne svertu?</summary><div><p>Nes jo pagrindinis veikimo principas – <b>skridiniai</b>, per kuriuos pervesta virvė ar lynas. Keltuve jėga laimima tuo, kad krovinį laiko keli virvės ruožai (arba keli kilnojamieji skridiniai), o ne dėl atramos taško ir pečių, kaip svirties atveju.</p></div></details>
+`
+},
+
+/* ---------- 15. KAIP SPRĘSTI UŽDAVINIUS ---------- */
+{
+id:'kaip-isspresti',
+title:'Kaip spręsti kontrolinio uždavinius',
+html:`
+<p>Paprastųjų mechanizmų uždaviniai sprendžiami pagal tą pačią schemą. Jei jos laikaisi, net nepažįstamas uždavinys tampa lengvas.</p>
+
+<h3>4 žingsnių algoritmas</h3>
+<ol class="steps">
+  <li><b>Išsirašyk duomenis su vienetais.</b> Visada pažymėk, kas yra jėga (N), kas petys (m), kas svoris (N), kas aukštis (m).</li>
+  <li><b>Perskaičiuok vienetus į SI.</b> cm → m (100 cm = 1 m), mN → N, kN → N. Tai dažniausia klaidų vieta.</li>
+  <li><b>Pasirink formulę</b> pagal tai, apie ką uždavinys: svertas → F₁l₁ = F₂l₂; momentas → M = F·l; skridinys → F = P (nejudamasis) arba F = P/2 (kilnojamasis); plokštuma → F·l = P·h; η → η = A_n/A_v.</li>
+  <li><b>Patikrink atsakymą logiškai.</b> η turi būti tarp 0 ir 100 %. Jėga mechanizme turi būti mažesnė už svorį (jei taip neturi būti – nėra laimėjimo). Petys su didesne jėga turi būti trumpesnis.</li>
+</ol>
+
+<h3>Dažniausios klaidos</h3>
+<table class="data-table">
+  <tr><th>Klaida</th><th>Kaip išvengti</th></tr>
+  <tr><td>Centimetrai paliekami centimetrais</td><td>l = 40 cm = 0,4 m. Visada perskaičiuok prieš įstatydamas į formulę.</td></tr>
+  <tr><td>Sumaišyti jėgą ir svorį</td><td>Svorį P pirmiau rask: P = m · g (g = 10 m/s²). 20 kg kibiras sveria 200 N, ne 20 N.</td></tr>
+  <tr><td>Užrašyta „masė 20 kg“, o atsakymas prašomas niutonais</td><td>Pirmiausia m → P, tik tada skaičiuok jėgą.</td></tr>
+  <tr><td>A_n ir A_v sukeisti vietomis</td><td>A_n – tik naudingas darbas (P·h), A_v – visas (F·l). A_v visada didesnis.</td></tr>
+  <tr><td>Pamirštas antrasis skridinio svoris</td><td>Jei duotas skridinio svoris, P = P₁ + P₂.</td></tr>
+  <tr><td>Sverto ilgis painiojamas su pečiu</td><td>Petys – atstumas nuo atramos taško. Sverto ilgis = l₁ + l₂.</td></tr>
+  <tr><td>Nepaisoma, kad kampas keičia petį</td><td>Jei jėga veikia kampu, petys l = atstumas · sin α, o ne pats atstumas.</td></tr>
+</table>
+
+<h3>Ką verta mokėti mintinai</h3>
+<div class="grid-2">
+  <div class="mini-card"><h4>Formulės</h4>
+    <ul>
+      <li>[[ F_1 * l_1 = F_2 * l_2 ]] – sverto taisyklė</li>
+      <li>[[ M = F * l ]] – jėgos momentas</li>
+      <li>[[ F = P / 2 ]] – kilnojamasis skridinys</li>
+      <li>[[ F * l = P * h ]] – nuožulnioji plokštuma</li>
+      <li>[[ eta = A_n / A_v * 100 % ]] – naudingumo koeficientas</li>
+    </ul>
+  </div>
+  <div class="mini-card"><h4>Vienetai ir žymėjimai</h4>
+    <ul>
+      <li>jėga – F, vienetas N</li>
+      <li>svoris – P, vienetas N</li>
+      <li>petys – l, vienetas m</li>
+      <li>momentas – M, vienetas N·m</li>
+      <li>darbas – A, vienetas J</li>
+      <li>galia – N, vienetas W</li>
+      <li>naudingumo koeficientas – η, be vieneto</li>
+    </ul>
+  </div>
+</div>
+
+<div class="callout warn"><span class="ico">✍️</span><div><span class="co-title">Klausimai, kurių nereikia skaičiuoti</span><p>Teste būna ir teorinių klausimų: „Ką vadiname paprastuoju mechanizmu?“, „Užrašykite sverto taisyklę“, „Užrašykite auksinę mechanikos taisyklę“, „Ką vadiname naudingumo koeficientu?“. Į juos atsakyk <b>pilnu sakiniu</b> ir su formule, jei ji prašoma.</p></div></div>
+
+<h3>Pasiruošimo sąrašas</h3>
+<ul>
+  <li>Moku paaiškinti, kas yra paprastasis mechanizmas, ir išvardinti bent 4 rūšis.</li>
+  <li>Moku rasti jėgos petį ir apskaičiuoti jėgos momentą (N·m).</li>
+  <li>Moku taikyti sverto taisyklę ir rasti nežinomą petį ar jėgą.</li>
+  <li>Skiriu dvipetį ir vienpetį svertą, pateikiu pavyzdžių.</li>
+  <li>Skiriu nejudamąjį ir kilnojamąjį skridinį, žinau F ir s sąryšius.</li>
+  <li>Moku apskaičiuoti nuožulniosios plokštumos laimėjimą ir jėgą.</li>
+  <li>Moku apskaičiuoti naudingumo koeficientą ir paaiškinti, kodėl jis &lt; 100 %.</li>
+  <li>Žinau auksinę mechanikos taisyklę: darbo laimėti negalima.</li>
+  <li>Skiriu tris pusiausvyros rūšis ir pateikiu pavyzdžių.</li>
+</ul>
+`
+},
+
+/* ---------- 16. SANTRAUKA ---------- */
+{
+id:'santrauka-pm',
+title:'Trumpa temos santrauka',
+html:`
+<div class="callout success"><span class="ico">🧭</span><div><span class="co-title">Svarbiausios mintys</span><p>Paprastieji mechanizmai – svertas, skridinys, nuožulnioji plokštuma, pleištas, sraigtas ir ratas su ašimi – padeda atlikti darbą: sumažina jėgą arba pakeičia jos kryptį. Jie remiasi jėgos momentu M = F · l, o pusiausvyrą aprašo sverto taisyklė F₁l₁ = F₂l₂. Nė vienas mechanizmas nelaimi darbo – kiek laimima jėga, tiek pralaimima keliu. Dėl trinties ir dalių svorio naudingumo koeficientas η = A_n/A_v · 100 % visada mažesnis už 100 %.</p></div></div>
+
+<div class="grid-3">
+  <div class="mini-card"><h4>Jėgos petys ir momentas</h4><p>[[ l ]] – statmuo nuo ašies iki jėgos veikimo linijos. [[ M = F * l ]], vienetas N·m.</p></div>
+  <div class="mini-card"><h4>Svertas</h4><p>[[ F_1 * l_1 = F_2 * l_2 ]]. Mažesnė jėga – ilgesnis petys. Dvipetis ir vienpetis.</p></div>
+  <div class="mini-card"><h4>Skridinys</h4><p>Nejudamasis: F = P, s = h (keičia kryptį). Kilnojamasis: F = P/2, s = 2h.</p></div>
+  <div class="mini-card"><h4>Nuožulnioji plokštuma</h4><p>[[ F * l = P * h ]]. Laimima l/h kartų, tiek pat pralaimima kelio.</p></div>
+  <div class="mini-card"><h4>Auksinė taisyklė</h4><p>Nė vienas mechanizmas nelaimi darbo: [[ F_1 * s_1 = F_2 * s_2 ]].</p></div>
+  <div class="mini-card"><h4>Naudingumo koeficientas</h4><p>[[ eta = A_n / A_v * 100 % ]], 0 &lt; η &lt; 100 %. Nuostoliai – trintis ir dalių svoris.</p></div>
+</div>
+
+<h3>Pusiausvyros rūšys</h3>
+<div class="grid-3">
+  <div class="mini-card"><h4>Pastovioji</h4><p>Pastūmus – grįžta atgal. Masės centras žemai, atramos plotas platus.</p></div>
+  <div class="mini-card"><h4>Nepastovioji</h4><p>Pastūmus – virsta toliau. Masės centras aukštai, atrama maža.</p></div>
+  <div class="mini-card"><h4>Indiferentinė</h4><p>Pastūmus – lieka naujoje padėtyje. Pvz., rutulys ant horizontalaus stalo.</p></div>
+</div>
+
+<p style="margin-top:22px">👉 Pasiruošęs? Eik į <b>Testą</b> – klausimai kiekvieną kartą parenkami atsitiktinai, todėl gali bandyti kelis sykius. O jei nori pamatyti originalius kontrolinio variantus – spausk <b>Kontrolinio nuotraukos</b>.</p>
+`
+}
+          ],
+
+          test:{
+            total:15,
+            mix:{single:4,multi:2,truefalse:2,formula:2,numeric:3,parts:2},
+            bank:[
+/* ============ PASIRINKIMO (VIENAS TEISINGAS) ============ */
+{
+type:'single',
+topic:'ivadas',
+text:'Ką vadiname paprastuoju mechanizmu?',
+options:[
+ 'Sudėtingą variklinį įrenginį, kuris pats atlieka darbą.',
+ 'Nesudėtingą įrenginį, kuris padeda atlikti darbą: pakeičia jėgos didumą arba kryptį.',
+ 'Prietaisą, kuris padidina atliekamą darbą.',
+ 'Įrenginį, kuris sumažina kūno masę.'
+],
+correct:1,
+explanation:'Paprastasis mechanizmas darbo nepadidina ir ne sumažina – jis tik leidžia tą patį darbą atlikti mažesne jėga arba patogesne kryptimi.'
+},
+{
+type:'single',
+topic:'ivadas',
+text:'Kuris iš išvardintų įrenginių NĖRA paprastasis mechanizmas?',
+options:['svertas','skridinys','nuožulnioji plokštuma','hidraulinis presas'],
+correct:3,
+explanation:'Hidraulinis presas veikia skysčio slėgio (Paskalio dėsnio) principu – tai ne paprastasis mechanizmas. Paprastieji mechanizmai: svertas, skridinys, nuožulnioji plokštuma, pleištas, sraigtas, ratas su ašimi.'
+},
+{
+type:'single',
+topic:'jegos-petys',
+text:'Kas yra jėgos petys?',
+options:[
+ 'Atstumas nuo sukimosi ašies iki jėgos taikymo taško.',
+ 'Trumpiausias atstumas nuo sukimosi ašies iki jėgos veikimo linijos.',
+ 'Jėgos ir jos krypties sandauga.',
+ 'Kelias, kurį nueina jėgos veikiamas kūnas.'
+],
+correct:1,
+explanation:'Petys matuojamas iki <b>jėgos veikimo linijos</b>, statmenai jai. Jei jėga veikia kampu, petys yra trumpesnis už atstumą iki taikymo taško.'
+},
+{
+type:'single',
+topic:'jegos-momentas',
+text:'Kokiais vienetais matuojamas jėgos momentas?',
+options:['džauliais (J)','niutonais (N)','niutonmetrais (N·m)','vatais (W)'],
+correct:2,
+explanation:'Jėgos momentas M = F · l, todėl jo vienetas – 1 N · 1 m = 1 N·m (niutonmetras). Džiaulis – darbo vienetas, vatas – galios.'
+},
+{
+type:'single',
+topic:'jegos-momentas',
+text:'Kuriame variante jėgos momentas yra lygus nuliui?',
+options:[
+ 'Jėga veikia statmenai svertui.',
+ 'Jėgos veikimo linija eina per sukimosi ašį.',
+ 'Jėga veikia 1 m atstumu nuo ašies.',
+ 'Jėga lygi 10 N.'
+],
+correct:1,
+explanation:'Jei jėgos veikimo linija eina per ašį, petys l = 0, todėl M = F · 0 = 0. Tokia jėga kūno nepasuka – pvz., spaudžiant duris ties vyriais.'
+},
+{
+type:'single',
+topic:'jegos-momentas',
+text:'Kaip, nekeičiant jėgos, galima padidinti jėgos momentą 3 kartus?',
+options:['Padidinti petį 3 kartus.','Sumažinti petį 3 kartus.','Padidinti jėgą 3 kartus.','Pakeisti jėgos kryptį į priešingą.'],
+correct:0,
+explanation:'[[ M = F * l ]]: jei jėga pastovi, momentas tiesiogiai proporcingas pečiui. Padidinus petį 3 kartus, momentas padidėja 3 kartus.'
+},
+{
+type:'single',
+topic:'svertas',
+text:'Kokia sverto rūšis yra žirklės?',
+options:['Dvipetis svertas','Vienpetis svertas','Nuožulnioji plokštuma','Sraigtas'],
+correct:0,
+explanation:'Žirklių atramos taškas (varžtas) yra tarp rankenų ir ašmenų, jėgos veikia abiejose jo pusėse – tai dvipetis svertas.'
+},
+{
+type:'single',
+topic:'svertas',
+text:'Kuris daiktas yra VIENPETIS svertas?',
+options:['Sūpynės','Žirklės','Nagų žnyplės','Svarstyklės'],
+correct:2,
+explanation:'Nagų žnyplėse atramos taškas (ašelė) yra viename gale, o ir rankos jėga, ir pasipriešinimas veikia toje pačioje pusėje. Sūpynės, žirklės ir svarstyklės – dvipetis svertas.'
+},
+{
+type:'single',
+topic:'sverto-taisykle',
+text:'Kuris teiginys apie svertą yra TEISINGAS?',
+options:[
+ 'Kuo ilgesnis petys, tuo didesnė jėga reikalinga pusiausvyrai.',
+ 'Kuo ilgesnis petys, tuo mažesnė jėga reikalinga pusiausvyrai.',
+ 'Svertas leidžia laimėti darbą.',
+ 'Pusisvyrą svertas visada laimi jėgą 2 kartus.'
+],
+correct:1,
+explanation:'[[ F_1 * l_1 = F_2 * l_2 ]]: didesnis petys – mažesnė jėga. Svertas darbo nelaimi, o laimėjimas priklauso nuo pečių santykio, ne nuo „visada 2 kartų“.'
+},
+{
+type:'single',
+topic:'skridinys',
+text:'Kuris skridinys pakeičia tik jėgos kryptį, bet jėgos nelaimi?',
+options:['Kilnojamasis skridinys','Nejudamasis skridinys','Abu skridiniai','Nė vienas'],
+correct:1,
+explanation:'Nejudamojo skridinio ašis įtvirtinta, todėl F = P ir s = h. Jis tik leidžia traukti patogesne kryptimi (pvz., žemyn).'
+},
+{
+type:'single',
+topic:'skridinys',
+text:'Nejudamuoju skridiniu keliamas 20 kg kibiras betono. Kokios jėgos reikia (trinties nepaisome, g = 10 m/s²)?',
+options:['20 N','100 N','200 N','400 N'],
+correct:2,
+explanation:'Svoris P = m · g = 20 · 10 = 200 N. Nejudamasis skridinys jėgos nelaimi, todėl statybininkas turi laikyti 200 N jėgą.'
+},
+{
+type:'single',
+topic:'skridinys',
+text:'Kilnojamuoju skridiniu keliamas 80 N svorio krovinys. Kokia jėga jį laiko (be trinties)?',
+options:['160 N','80 N','40 N','20 N'],
+correct:2,
+explanation:'Kilnojamasis skridinys laimi jėgą 2 kartus: F = P / 2 = 80 / 2 = 40 N. Už tai virvės reikia ištraukti 2 kartus daugiau.'
+},
+{
+type:'single',
+topic:'nuozulnioji-plokstuma',
+text:'Nuožulniosios plokštumos laimėjimas jėga lygus:',
+options:['h / l','l / h','l · h','P · h'],
+correct:1,
+explanation:'Idealiu atveju [[ F * l = P * h ]], todėl F = P · h / l. Jėga mažesnė tiek kartų, kiek plokštumos ilgis didesnis už aukštį: l / h.'
+},
+{
+type:'single',
+topic:'nuozulnioji-plokstuma',
+text:'2 m aukščio ir 6 m ilgio nuožulniąja plokštuma keliamas 600 N krovinys. Kokia jėga reikia (be trinties)?',
+options:['600 N','300 N','200 N','100 N'],
+correct:2,
+explanation:'F = P · h / l = 600 · 2 / 6 = 200 N. Laimėjimas: l / h = 6 / 2 = 3 kartus, 600 / 3 = 200 N.'
+},
+{
+type:'single',
+topic:'nuozulnioji-plokstuma',
+text:'Kodėl kalnų kelias daromas serpentinu (vingiuoja)?',
+options:[
+ 'Kad kelias būtų trumpesnis.',
+ 'Kad tame pačiame aukštyje kelias būtų ilgesnis ir įkalnė nuožulnesnė – reikia mažesnės jėgos.',
+ 'Kad automobilis galėtų važiuoti greičiau.',
+ 'Kad sumažėtų trintis su keliu.'
+],
+correct:1,
+explanation:'Serpentinas pailgina kelią tame pačiame aukštyje (didina l, h nesikeičia), todėl F = P · h / l mažėja. Tai nuožulniosios plokštumos principas.'
+},
+{
+type:'single',
+topic:'auksine-taisykle',
+text:'Kiek darbo galima laimėti naudojant paprastąjį mechanizmą?',
+options:['Tiek, kiek kartų laimima jėga.','2 kartus.','Nė kiek.','Priklauso nuo mechanizmo rūšies.'],
+correct:2,
+explanation:'Tai auksinė mechanikos taisyklė: kiek kartų laimima jėga, tiek kartų pralaimima keliu. Darbas A = F · s nesikeičia, todėl darbo laimėti negalima.'
+},
+{
+type:'single',
+topic:'auksine-taisykle',
+text:'Kodėl naudojant realų mechanizmą atliekamas darbas būna didesnis už naudingą?',
+options:[
+ 'Nes mechanizmas padidina krovinio svorį.',
+ 'Nes dalis darbo skiriama trinčiai įveikti ir mechanizmo dalims pakelti.',
+ 'Nes žemė traukia krovinį stipriau.',
+ 'Nes naudingumo koeficientas didesnis už 100 %.'
+],
+correct:1,
+explanation:'Visas darbas = naudingas darbas + nuostoliai. Nuostolius sudaro trintis ir mechanizmo dalių (pvz., skridinio) svoris, todėl A_v > A_n ir η < 100 %.'
+},
+{
+type:'single',
+topic:'naudingumo-koeficientas',
+text:'Įrankio naudingumo koeficientas yra 80 %. Ką tai reiškia?',
+options:[
+ '80 % viso darbo yra naudingas darbas, 20 % – nuostoliai.',
+ 'Įrankis darbą padidina 80 %.',
+ 'Naudingas darbas sudaro 20 % viso darbo.',
+ 'Įrankis laimi jėgą 80 kartų.'
+],
+correct:0,
+explanation:'η = A_n / A_v · 100 %. Jei η = 80 %, tai A_n = 0,8 · A_v: penktadalis atlikto darbo pražūva dėl trinties ir kitų nuostolių.'
+},
+{
+type:'single',
+topic:'pusiausvyra',
+text:'Kūnas yra pastoviojoje pusiausvyroje, kai:',
+options:[
+ 'jį truputį pastūmus, jis grįžta į pradinę padėtį.',
+ 'jį truputį pastūmus, jis virsta toliau.',
+ 'jis lieka bet kurioje padėtyje, į kurią jį pastūmei.',
+ 'jis visai nejuda ir negali judėti.'
+],
+correct:0,
+explanation:'Pastovioji pusiausvyra: masės centras žemai, atramos plotas platus, todėl kūnas grįžta į pusiausvyros padėtį (pvz., kubas ant stalo).'
+},
+{
+type:'single',
+topic:'pusiausvyra',
+text:'Kokia pusiausvyra yra ant smailaus galo pastatyto pieštuko?',
+options:['Pastovioji','Nepastovioji','Indiferentinė','Jokia'],
+correct:1,
+explanation:'Atramos plotas beveik taškas, masės centras aukštai – menkiausias postūmis jį išveda iš pusiausvyros ir pieštukas nuvirsta. Tai nepastovioji pusiausvyra.'
+},
+{
+type:'single',
+topic:'pusiausvyra',
+text:'Kuris kūnas yra indiferentinėje (abejinga) pusiausvyroje?',
+options:[
+ 'Ant horizontalaus stalo gulintis rutulys.',
+ 'Ant smaigalio pastatytas kūgis.',
+ 'Kojomis stovintis žmogus.',
+ 'Ant sienos pakabintas paveikslas.'
+],
+correct:0,
+explanation:'Rutulį ant horizontalaus paviršiaus pastūmus, jis liks naujoje padėtyje – nei grįš, nei nuvirs. Tai indiferentinė pusiausvyra.'
+},
+{
+type:'single',
+topic:'pusiausvyra',
+text:'Kodėl sunkvežimio krovinys dedamas kuo žemiau?',
+options:[
+ 'Kad sumažėtų kuro sąnaudos.',
+ 'Kad masės centras būtų žemiau ir sunkvežimis būtų stabilesnis posūkiuose.',
+ 'Kad krovinys mažiau svertų.',
+ 'Kad būtų patogiau iškrauti.'
+],
+correct:1,
+explanation:'Kuo žemiau masės centras, tuo sunkio jėgos veikimo linija ilgiau lieka atramos plote. Todėl sunkvežimis sunkiau apvirsta posūkyje.'
+},
+{
+type:'single',
+topic:'svertas',
+text:'Kodėl durų rankena tvirtinama toli nuo vyrių?',
+options:[
+ 'Kad būtų gražiau.',
+ 'Kad petys būtų didesnis ir duris atidaryti reikėtų mažesnės jėgos.',
+ 'Kad durys būtų lengvesnės.',
+ 'Kad vyriai mažiau dėvėtųsi.'
+],
+correct:1,
+explanation:'[[ M = F * l ]]: norint to paties sukimo momento, didesnis petys leidžia naudoti mažesnę jėgą. Rankena prie pat vyrių reikalautų labai didelės jėgos.'
+},
+{
+type:'single',
+topic:'ivadas',
+text:'Kuris įrenginys veikia nuožulniosios plokštumos principu?',
+options:['Šulinio kablys','Rampa į sandėlį','Durų rankena','Varžtas'],
+correct:1,
+explanation:'Rampa – pasvirusi plokštuma, kuria krovinys keliamas nuožulniu keliu. Šulinio kablys – skridinys, durų rankena – ratas su ašimi, varžtas – sraigtas.'
+},
+{
+type:'single',
+topic:'ivadas',
+text:'Kuris daiktas yra „ratas su ašimi“?',
+options:['Vairas','Peilis','Sūpynės','Laiptai'],
+correct:0,
+explanation:'Vairas – ratas, kurio spindulys yra rankos jėgos petys. Peilis – pleištas, sūpynės – svertas, laiptai – nuožulnioji plokštuma.'
+},
+{
+type:'single',
+topic:'auksine-taisykle',
+text:'Darbas, kurį atlieka 50 N jėga, paslinkdama kūną 4 m savo kryptimi, lygus:',
+options:['12,5 J','54 J','200 J','2000 J'],
+correct:2,
+explanation:'A = F · s = 50 · 4 = 200 J.'
+},
+
+/* ============ KELI TEISINGI ATSAKYMAI ============ */
+{
+type:'multi',
+pick:2,
+topic:'sverto-taisykle',
+text:'Pažymėkite 2 TEISINGUS teiginius apie svertą.',
+options:[
+ 'Pusiausvyroje sverto momentai yra lygūs: F₁l₁ = F₂l₂.',
+ 'Didesnė jėga pusiausvyroje turi ilgesnį petį.',
+ 'Svertas gali sumažinti reikiamą jėgą, bet darbo nelaimi.',
+ 'Svertas visada laimi jėgą 2 kartus.'
+],
+correct:[0,2],
+explanation:'Pusiausvyros sąlyga – momentų lygybė, o darbo laimėti negalima (auksinė taisyklė). Didesnė jėga turi <b>trumpesnį</b> petį, o laimėjimas priklauso nuo pečių santykio.'
+},
+{
+type:'multi',
+pick:2,
+topic:'skridinys',
+text:'Pažymėkite 2 TEISINGUS teiginius apie skridinius.',
+options:[
+ 'Kilnojamasis skridinys jėgą sumažina 2 kartus.',
+ 'Nejudamasis skridinys jėgą sumažina 2 kartus.',
+ 'Nejudamasis skridinys pakeičia jėgos kryptį, bet jėgos nelaimi.',
+ 'Kilnojamasis skridinys keičia jėgos kryptį, bet jėgos nelaimi.'
+],
+correct:[0,2],
+explanation:'Kilnojamasis: F = P/2, s = 2h. Nejudamasis: F = P, s = h, tik pakeičia kryptį. Abu kartu (sistema) duoda ir jėgos laimėjimą, ir patogią kryptį.'
+},
+{
+type:'multi',
+pick:2,
+topic:'nuozulnioji-plokstuma',
+text:'Pažymėkite 2 TEISINGUS teiginius apie nuožulniąją plokštumą.',
+options:[
+ 'Kuo ilgesnė plokštuma tame pačiame aukštyje, tuo mažesnė jėga reikalinga.',
+ 'Nuožulnioji plokštuma leidžia laimėti darbą.',
+ 'Laimėjimas jėga lygus plokštumos ilgio ir aukščio santykiui l / h.',
+ 'Kuo statesnė plokštuma, tuo mažesnė jėga reikalinga.'
+],
+correct:[0,2],
+explanation:'[[ F * l = P * h ]], todėl F = P · h / l: ilgesnė plokštuma – mažesnė jėga, o laimėjimas l / h. Darbo laimėti negalima, o statesnė plokštuma (didesnis h prie to paties l) reikalauja didesnės jėgos.'
+},
+{
+type:'multi',
+pick:2,
+topic:'ivadas',
+text:'Kurie du daiktai veikia SVERTO principu?',
+options:['Žirklės','Laužtuvas','Šulinio kablys','Rampa'],
+correct:[0,1],
+explanation:'Žirklės – dvipetis, laužtuvas – vienpetis svertas. Šulinio kablys – skridinys, rampa – nuožulnioji plokštuma.'
+},
+{
+type:'multi',
+pick:2,
+topic:'naudingumo-koeficientas',
+text:'Dėl kurių dviejų priežasčių naudingumo koeficientas visada mažesnis už 100 %?',
+options:[
+ 'Dėl trinties mechanizmo ašyse ir paviršiuose.',
+ 'Dėl mechanizmo dalių (pvz., skridinio) svorio.',
+ 'Dėl to, kad krovinys turi masę.',
+ 'Dėl to, kad Žemės traukos pagreitis lygus 10 m/s².'
+],
+correct:[0,1],
+explanation:'Nuostolius sudaro darbas trinčiai įveikti ir darbas, skirtas paties mechanizmo dalims pakelti. Krovinio masė ir g reikšmė – ne nuostolių priežastys.'
+},
+{
+type:'multi',
+pick:2,
+topic:'pusiausvyra',
+text:'Pažymėkite 2 TEISINGUS teiginius apie pusiausvyrą.',
+options:[
+ 'Pastovioji pusiausvyra – kūną pastūmus, jis grįžta į pradinę padėtį.',
+ 'Indiferentinė pusiausvyra – kūnas lieka naujoje padėtyje.',
+ 'Nepastovioji pusiausvyra – kūnas grįžta į pradinę padėtį.',
+ 'Kuo aukščiau masės centras, tuo pusiausvyra pastovesnė.'
+],
+correct:[0,1],
+explanation:'Nepastovioji – kūnas virsta dar labiau. Pastovumą didina <b>žemas</b> masės centras ir platus atramos plotas.'
+},
+
+/* ============ TAIP / NE ============ */
+{
+type:'truefalse',
+topic:'jegos-momentas',
+text:'Įvertinkite teiginius apie jėgos petį ir momentą: TAIP arba NE.',
+statements:[
+ {text:'Jėgos petys matuojamas nuo sukimosi ašies iki jėgos taikymo taško.',answer:false,note:'Petys – trumpiausias atstumas iki jėgos <b>veikimo linijos</b>.'},
+ {text:'Jėgos momentas apskaičiuojamas M = F · l.',answer:true,note:'M – momentas (N·m), F – jėga (N), l – petys (m).'},
+ {text:'Jei jėgos veikimo linija eina per sukimosi ašį, momentas lygus nuliui.',answer:true,note:'Petys l = 0, todėl M = 0.'},
+ {text:'Pusiausvyroje sverto momentai yra lygūs.',answer:true,note:'[[ F_1 * l_1 = F_2 * l_2 ]].'}
+],
+explanation:'Petys – statmuo iki veikimo linijos, o ne atstumas iki taikymo taško.'
+},
+{
+type:'truefalse',
+topic:'skridinys',
+text:'Įvertinkite teiginius apie skridinius: TAIP arba NE.',
+statements:[
+ {text:'Nejudamasis skridinys jėgą sumažina 2 kartus.',answer:false,note:'Nejudamasis jėgos nelaimi: F = P, s = h.'},
+ {text:'Kilnojamajam skridiniui galioja F = P / 2.',answer:true,note:'Du virvės ruožai laiko krovinį, todėl jėga pusė svorio.'},
+ {text:'Kilnojamuoju skridiniu pakėlus krovinį 2 m, reikia ištraukti 4 m virvės.',answer:true,note:'s = 2h = 2 · 2 = 4 m.'},
+ {text:'Nejudamasis skridinys pakeičia jėgos kryptį.',answer:true,note:'Todėl juo patogu traukti žemyn, o krovinys kyla aukštyn.'}
+],
+explanation:'Nejudamasis – kryptis be jėgos laimėjimo; kilnojamasis – jėga 2×, bet kelias 2× ilgesnis.'
+},
+{
+type:'truefalse',
+topic:'auksine-taisykle',
+text:'Įvertinkite teiginius apie darbą mechanizmuose: TAIP arba NE.',
+statements:[
+ {text:'Paprastasis mechanizmas leidžia laimėti darbo.',answer:false,note:'Auksinė taisyklė: darbo laimėti negalima.'},
+ {text:'Naudingumo koeficientas visada mažesnis už 100 %.',answer:true,note:'Dėl trinties ir dalių svorio A_n < A_v.'},
+ {text:'Naudingumo koeficientas apskaičiuojamas η = A_n / A_v · 100 %.',answer:true,note:'η neturi matavimo vieneto.'},
+ {text:'Skridiniais galima laimėti darbo.',answer:false,note:'Skridinys laimi jėgą arba keičia kryptį, bet darbo nelaimi.'}
+],
+explanation:'Kiek laimima jėga, tiek pralaimima keliu – darbas nesikeičia.'
+},
+{
+type:'truefalse',
+topic:'pusiausvyra',
+text:'Įvertinkite teiginius apie pusiausvyrą: TAIP arba NE.',
+statements:[
+ {text:'Pastovioji pusiausvyra – kūną pastūmus, jis grįžta į pradinę padėtį.',answer:true,note:'Pvz., kubas ant stalo.'},
+ {text:'Nepastovioji pusiausvyra – kūną pastūmus, jis grįžta atgal.',answer:false,note:'Jis virsta dar labiau, pvz., pieštukas ant smaigalio.'},
+ {text:'Kuo žemiau kūno masės centras, tuo pusiausvyra pastovesnė.',answer:true,note:'Todėl sunkvežimio krovinys dedamas žemai.'},
+ {text:'Indiferentinėje pusiausvyroje kūnas lieka naujoje padėtyje.',answer:true,note:'Pvz., rutulys ant horizontalaus stalo.'}
+],
+explanation:'Trys rūšys: grįžta (pastovioji), virsta (nepastovioji), lieka (indiferentinė).'
+},
+
+/* ============ FORMULĖS PASIRINKIMAS ============ */
+{
+type:'formula',
+topic:'sverto-taisykle',
+text:'Pasirink sverto taisyklės formulę.',
+options:['[[ F_1 * l_1 = F_2 * l_2 ]]','[[ F_1 * l_2 = F_2 * l_1 ]]','[[ F_1 + l_1 = F_2 + l_2 ]]','[[ F_1 / l_1 = F_2 * l_2 ]]'],
+correct:0,
+explanation:'Svertas pusiausvyroje, kai jėgų momentai lygūs: [[ F_1 * l_1 = F_2 * l_2 ]]. Iš to gauname [[ F_1 / F_2 = l_2 / l_1 ]].'
+},
+{
+type:'formula',
+topic:'jegos-momentas',
+text:'Pasirink jėgos momento formulę.',
+options:['[[ M = F * l ]]','[[ M = F / l ]]','[[ M = l / F ]]','[[ M = F * s ]]'],
+correct:0,
+explanation:'Jėgos momentas – jėgos ir jos peties sandauga: [[ M = F * l ]]. Vienetas – N·m.'
+},
+{
+type:'formula',
+topic:'nuozulnioji-plokstuma',
+text:'Kuri formulė išreiškia nuožulniosios plokštumos (be trinties) sąlygą?',
+options:['[[ F * l = P * h ]]','[[ F * h = P * l ]]','[[ F = P * l ]]','[[ F = P / (l * h) ]]'],
+correct:0,
+explanation:'Traukimo jėgos darbas lygus kėlimo darbui: [[ F * l = P * h ]]. Iš čia [[ F = P * h / l ]].'
+},
+{
+type:'formula',
+topic:'naudingumo-koeficientas',
+text:'Pasirink naudingumo koeficiento formulę.',
+options:['[[ eta = A_v / A_n * 100 % ]]','[[ eta = A_n / A_v * 100 % ]]','[[ eta = A_n * A_v ]]','[[ eta = (A_v - A_n) * 100 % ]]'],
+correct:1,
+explanation:'η rodo, kokią viso darbo dalį sudaro naudingas darbas: [[ eta = A_n / A_v * 100 % ]]. Kadangi A_n < A_v, η < 100 %.'
+},
+{
+type:'formula',
+topic:'skridinys',
+text:'Pasirink kilnojamojo skridinio jėgos formulę.',
+options:['[[ F = P ]]','[[ F = P / 2 ]]','[[ F = 2 * P ]]','[[ F = P * h ]]'],
+correct:1,
+explanation:'Kilnojamasis skridinys laimi jėgą 2 kartus: [[ F = P / 2 ]], o kelias [[ s = 2 * h ]].'
+},
+
+/* ============ SKAIČIAVIMAS ============ */
+{
+type:'numeric',
+topic:'sverto-taisykle',
+text:'Svertą viename gale veikia 5 N, kitame – 20 N jėga. Trumpesniojo peties ilgis 40 cm. Koks ilgesniojo peties ilgis (m)?',
+unit:'m',
+answer:1.6,
+tolerance:0.03,
+steps:[
+ 'Didesnė jėga (20 N) turi trumpesnį petį: l₂ = 0,4 m.',
+ 'Sverto taisyklė: F₁ · l₁ = F₂ · l₂ → 5 · l₁ = 20 · 0,4 = 8.',
+ 'l₁ = 8 / 5 = 1,6 m.'
+],
+explanation:'Kuo mažesnė jėga, tuo ilgesnis petys. Patikrinimas: 5 · 1,6 = 8 N·m ir 20 · 0,4 = 8 N·m.'
+},
+{
+type:'numeric',
+topic:'sverto-taisykle',
+text:'Pusiausvyrą svertą viename gale veikia 6 N, kitame – 18 N jėga. Ilgesniojo peties ilgis 120 cm. Koks trumpesniojo peties ilgis (m)?',
+unit:'m',
+answer:0.4,
+tolerance:0.03,
+steps:[
+ 'Ilgesnis petys yra prie mažesnės jėgos: l₁ = 1,2 m.',
+ '6 · 1,2 = 18 · l₂ → 7,2 = 18 · l₂.',
+ 'l₂ = 7,2 / 18 = 0,4 m.'
+],
+explanation:'Trumpesnis petys – prie didesnės jėgos. Patikrinimas: 6 · 1,2 = 7,2 N·m, 18 · 0,4 = 7,2 N·m.'
+},
+{
+type:'numeric',
+topic:'skridinys',
+text:'Nejudamuoju skridiniu tolygiai keliamas 20 kg kibiras betono. Kokia jėga reikia traukti virvę (N)? (g = 10 m/s², trinties nepaisome)',
+unit:'N',
+answer:200,
+tolerance:0.03,
+steps:[
+ 'Svoris: P = m · g = 20 · 10 = 200 N.',
+ 'Nejudamasis skridinys jėgos nelaimi: F = P = 200 N.'
+],
+explanation:'Nejudamasis skridinys tik pakeičia jėgos kryptį, todėl jėga lygi krovinių svoriui.'
+},
+{
+type:'numeric',
+topic:'skridinys',
+text:'Kilnojamuoju skridiniu keliamas 20 kg kibiras betono. Kokia jėga reikia traukti virvę (N)? (g = 10 m/s², trinties nepaisome)',
+unit:'N',
+answer:100,
+tolerance:0.03,
+steps:[
+ 'Svoris: P = m · g = 20 · 10 = 200 N.',
+ 'Kilnojamasis skridinys: F = P / 2 = 200 / 2 = 100 N.'
+],
+explanation:'Kilnojamasis skridinys laimi jėgą 2 kartus, todėl reikia 100 N. Bet virvės teks ištraukti 2 kartus daugiau.'
+},
+{
+type:'numeric',
+topic:'nuozulnioji-plokstuma',
+text:'2,5 m ilgio nuožulnia lenta ritinama 1000 N svorio statinė, stumiant 200 N jėga. Į kokį aukštį buvo užstumta statinė (m)?',
+unit:'m',
+answer:0.5,
+tolerance:0.03,
+steps:[
+ 'Nuožulniosios plokštumos sąlyga: F · l = P · h.',
+ 'h = F · l / P = 200 · 2,5 / 1000 = 500 / 1000.',
+ 'h = 0,5 m.'
+],
+explanation:'Laimėjimas jėga: 1000 / 200 = 5 kartus, todėl l / h = 5 → h = 2,5 / 5 = 0,5 m.'
+},
+{
+type:'numeric',
+topic:'naudingumo-koeficientas',
+text:'5 m ilgio ir 2 m aukščio nuožulniąja plokštuma keliamas 100 kg krovinys, traukiant 560 N jėga. Koks plokštumos naudingumo koeficientas (%)? (g = 10 m/s²)',
+unit:'%',
+answer:71.4,
+tolerance:0.03,
+steps:[
+ 'Svoris: P = m · g = 100 · 10 = 1000 N.',
+ 'Naudingas darbas: A_n = P · h = 1000 · 2 = 2000 J.',
+ 'Visas darbas: A_v = F · l = 560 · 5 = 2800 J.',
+ 'η = 2000 / 2800 · 100 % = 71,4 %.'
+],
+explanation:'Dalis darbo (800 J) skiriama trinčiai įveikti.'
+},
+{
+type:'numeric',
+topic:'jegos-momentas',
+text:'Koks jėgos momentas, jei kūną veikia 0,5 kN jėga, kurios petys 12 cm (N·m)?',
+unit:'N·m',
+answer:60,
+tolerance:0.03,
+steps:[
+ 'Jėga: F = 0,5 kN = 500 N.',
+ 'Petys: l = 12 cm = 0,12 m.',
+ 'M = F · l = 500 · 0,12 = 60 N·m.'
+],
+explanation:'Būtina perskaičiuoti vienetus: kN → N, cm → m.'
+},
+{
+type:'numeric',
+topic:'jegos-momentas',
+text:'Koks jėgos momentas, jei jėga 200 mN, o jos petys 32 cm (N·m)?',
+unit:'N·m',
+answer:0.064,
+tolerance:0.05,
+steps:[
+ 'Jėga: F = 200 mN = 0,2 N.',
+ 'Petys: l = 32 cm = 0,32 m.',
+ 'M = F · l = 0,2 · 0,32 = 0,064 N·m.'
+],
+explanation:'0,064 N·m = 64 mN·m. Atsakymas nedidelis, nes ir jėga, ir petys maži.'
+},
+{
+type:'numeric',
+topic:'naudingumo-koeficientas',
+text:'30 kg krovinys keliamas 2 m aukščio ir 4 m ilgio nuožulniąja plokštuma, traukiant 450 N jėga. Koks plokštumos naudingumo koeficientas (%)? (g = 10 m/s²)',
+unit:'%',
+answer:33.3,
+tolerance:0.03,
+steps:[
+ 'P = m · g = 30 · 10 = 300 N.',
+ 'A_n = P · h = 300 · 2 = 600 J.',
+ 'A_v = F · l = 450 · 4 = 1800 J.',
+ 'η = 600 / 1800 · 100 % = 33,3 %.'
+],
+explanation:'Naudingas darbas sudaro tik trečdalį viso darbo – plokštuma gana netaupi.'
+},
+{
+type:'numeric',
+topic:'nuozulnioji-plokstuma',
+text:'Kokio ilgio turi būti nuožulnioji lenta, kad 300 N svorio statinę užritintume ant 1 m aukščio pakylos, stumiant 50 N jėga (m)?',
+unit:'m',
+answer:6,
+tolerance:0.03,
+steps:[
+ 'F · l = P · h → 50 · l = 300 · 1.',
+ 'l = 300 / 50 = 6 m.'
+],
+explanation:'Laimėjimas jėga 300 / 50 = 6 kartus, todėl lenta turi būti 6 kartus ilgesnė už aukštį.'
+},
+{
+type:'numeric',
+topic:'polispastas',
+text:'Sistema turi 2 kilnojamuosius skridinius. Kokia jėga reikia kelti 400 N krovinį (N)?',
+unit:'N',
+answer:100,
+tolerance:0.03,
+steps:[
+ 'Vienas kilnojamasis skridinys laimi 2 kartus, du – 4 kartus.',
+ 'F = P / (2 · n) = 400 / 4 = 100 N.'
+],
+explanation:'Bet virvės reikės ištraukti 4 kartus daugiau, negu krovinys pakils.'
+},
+{
+type:'numeric',
+topic:'polispastas',
+text:'Kilnojamuoju skridiniu keliamas krovinys: traukimo jėga 100 N, krovinio svoris 165 N, skridinio svoris 20 N. Kokia trinties jėga (N)?',
+unit:'N',
+answer:7.5,
+tolerance:0.05,
+steps:[
+ 'Bendras svoris: P = 165 + 20 = 185 N.',
+ 'Ideali jėga: P / 2 = 92,5 N.',
+ 'F_tr = F − P / 2 = 100 − 92,5 = 7,5 N.'
+],
+explanation:'F = P/2 + F_tr. Pamiršus skridinio svorį, atsakymas išeitų neteisingas.'
+},
+/* ============ KELIŲ ŽINGSNIŲ UŽDAVINYS ============ */
+{
+type:'parts',
+topic:'sverto-taisykle',
+text:'Svertą viename gale veikia 5 N, kitame – 20 N jėga. Trumpesniojo peties ilgis 40 cm.',
+parts:[
+ {label:'a) Koks ilgesniojo peties ilgis? (m)',unit:'m',answer:1.6,tolerance:0.03,steps:['5 · l₁ = 20 · 0,4 = 8.','l₁ = 8 / 5 = 1,6 m.']},
+ {label:'b) Koks visas sverto ilgis? (m)',unit:'m',answer:2,tolerance:0.03,steps:['l = l₁ + l₂ = 1,6 + 0,4 = 2,0 m.']}
+],
+explanation:'Sverto ilgis yra abiejų pečių suma – nepainiok jo su ilgesniuoju pečiu.'
+},
+{
+type:'parts',
+topic:'naudingumo-koeficientas',
+text:'5 m ilgio ir 2 m aukščio nuožulniąja plokštuma keliamas 100 kg krovinys, traukiant 560 N jėga (g = 10 m/s²).',
+parts:[
+ {label:'a) Koks naudingas darbas? (J)',unit:'J',answer:2000,tolerance:0.03,steps:['P = 100 · 10 = 1000 N.','A_n = P · h = 1000 · 2 = 2000 J.']},
+ {label:'b) Koks visas darbas? (J)',unit:'J',answer:2800,tolerance:0.03,steps:['A_v = F · l = 560 · 5 = 2800 J.']},
+ {label:'c) Koks naudingumo koeficientas? (%)',unit:'%',answer:71.4,tolerance:0.03,steps:['η = 2000 / 2800 · 100 % = 71,4 %.']}
+],
+explanation:'A_n – tik krovinio pakėlimas, A_v – visa traukimo jėga kartų kelias.'
+},
+{
+type:'parts',
+topic:'skridinys',
+text:'Kilnojamuoju skridiniu keliamas 20 kg kibiras betono į 3 m aukštį (g = 10 m/s², trinties nepaisome).',
+parts:[
+ {label:'a) Kokia jėga reikia traukti virvę? (N)',unit:'N',answer:100,tolerance:0.03,steps:['P = 20 · 10 = 200 N.','F = P / 2 = 100 N.']},
+ {label:'b) Kiek virvės reikia ištraukti? (m)',unit:'m',answer:6,tolerance:0.03,steps:['s = 2 · h = 2 · 3 = 6 m.']}
+],
+explanation:'Kilnojamasis skridinys laimi jėgą, bet pralaimi kelią – auksinė mechanikos taisyklė.'
+},
+{
+type:'parts',
+topic:'jegos-momentas',
+text:'Veržliarakčiu 250 N jėga veikiama veržlė, petys 40 cm.',
+parts:[
+ {label:'a) Koks jėgos momentas? (N·m)',unit:'N·m',answer:100,tolerance:0.03,steps:['l = 40 cm = 0,4 m.','M = F · l = 250 · 0,4 = 100 N·m.']},
+ {label:'b) Kokia jėga reikėtų, jei petys būtų 50 cm? (N)',unit:'N',answer:200,tolerance:0.03,steps:['Tam pačiam momentui: F = M / l = 100 / 0,5 = 200 N.']}
+],
+explanation:'Ilgesnis petys – mažesnė jėga tam pačiam momentui.'
+},
+{
+type:'parts',
+topic:'nuozulnioji-plokstuma',
+text:'Nuožulnioji plokštuma pakreipta 30° kampu, jos ilgis 8 m. Ja keliamas 200 N krovinys (be trinties).',
+parts:[
+ {label:'a) Koks plokštumos aukštis? (m)',unit:'m',answer:4,tolerance:0.03,steps:['h = l · sin 30° = 8 · 0,5 = 4 m.']},
+ {label:'b) Kokia jėga reikia kelti krovinį? (N)',unit:'N',answer:100,tolerance:0.03,steps:['F = P · h / l = 200 · 4 / 8 = 100 N.']}
+],
+explanation:'Kai kampas 30°, aukštis lygus pusei ilgio – todėl laimima 2 kartus.'
+}
+            ]
           }
         }
+
       ]
     },
     {
