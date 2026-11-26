@@ -4225,7 +4225,7 @@ title:'Auksinė mechanikos taisyklė',
 html:`
 <p>Iš visų paprastųjų mechanizmų išplaukia viena labai svarbi išvada, kurią fizikai vadina <b>auksine mechanikos taisykle</b>:</p>
 
-<div class="callout success"><span class="ico">🏆</span><div><span class="co-title">Auksinė mechanikos taisyklė</span><p><b>Nė vienas paprastasis mechanizmas neduoda laimėjimo darbe.</b> Kiek kartų laimima jėga, tiek pat kartų pralaimima keliu – ir atvirkščiai. Todėl atliekamas darbas išlieka toks pat (idealiu atveju): [[ A_1 = A_2 ]], arba [[ F_1 * s_1 = F_2 * s_2 ]].</p></div></div>
+<div class="callout success"><span class="ico">🏆</span><div><span class="co-title">Auksinė mechanikos taisyklė</span><p><b>Nė vienas paprastasis mechanizmas neduoda laimėjimo darbe.</b> <b>Kiek kartų laimime jėgos, tiek pralaimime kelio.</b> Todėl atliekamas darbas išlieka toks pat (idealiu atveju): [[ A_1 = A_2 ]], arba [[ F_1 * s_1 = F_2 * s_2 ]].</p></div></div>
 
 <h3>Kaip tai atrodo konkrečiai</h3>
 <table class="data-table">
@@ -4352,7 +4352,72 @@ html:`
 `
 },
 
-/* ---------- 15. KAIP SPRĘSTI UŽDAVINIUS ---------- */
+/* ---------- 15. ŽYMĖJIMAI IR VIENETAI ---------- */
+{
+id:'zymejimai',
+title:'Žymėjimai ir matavimo vienetai',
+html:`
+<p>Kontroliniame darbe būna užduotis „Nurodykite duotų fizikinių dydžių žymėjimo raides“ arba „Kokie pagrindiniai šių dydžių matavimo vienetai“. Todėl reikia tvirtai žinoti, <b>kuria raide</b> žymimas kiekvienas dydis ir <b>kokiu vienetu</b> jis matuojamas.</p>
+
+<div class="callout info"><span class="ico">📌</span><div><span class="co-title">Kodėl raidė tokia svarbi</span><p>Fizikoje raidė yra sutrumpintas dydžio vardas. Kai parašai <b>F = 20 N</b>, visi supranta: tai 20 niutonų jėga. Jei toje vietoje parašytum P, gautųsi 20 niutonų <b>svoris</b> – visai kas kita. Užduotyje „nurodykite žymėjimo raides“ tašką duoda ne paaiškinimas, o <b>tiksliai ta raidė</b>.</p></div></div>
+
+<h3>Visų temos dydžių lentelė</h3>
+<table class="data-table">
+  <tr><th>Dydis</th><th>Žymėjimas</th><th>Vienetas</th><th>Pastaba</th></tr>
+  <tr><td>Jėga</td><td><b>F</b></td><td>N (niutonas)</td><td>turime omenyje mūsų (arba variklio) veikiančią jėgą</td></tr>
+  <tr><td>Svoris</td><td><b>P</b></td><td>N</td><td>P = m · g; tai jėga, o ne masė</td></tr>
+  <tr><td>Masė</td><td><b>m</b></td><td>kg (kilogramas)</td><td>nekinta nei keliant, nei panardinus</td></tr>
+  <tr><td>Sunkio pagreitis</td><td><b>g</b></td><td>m/s²</td><td>uždaviniuose imame ≈ 10 m/s²</td></tr>
+  <tr><td>Jėgos petys</td><td><b>l</b></td><td>m (metras)</td><td>trumpiausias atstumas nuo ašies iki jėgos veikimo linijos</td></tr>
+  <tr><td>Jėgos momentas</td><td><b>M</b></td><td>N·m (niutonmetras)</td><td>M = F · l</td></tr>
+  <tr><td>Mechaninis darbas</td><td><b>A</b></td><td>J (džiaulis)</td><td>A = F · s</td></tr>
+  <tr><td>Naudingas darbas</td><td><b>A<sub>n</sub></b></td><td>J</td><td>tik naudinga dalis, pvz., P · h</td></tr>
+  <tr><td>Visas darbas</td><td><b>A<sub>v</sub></b></td><td>J</td><td>su nuostoliais, pvz., F · l</td></tr>
+  <tr><td>Galia</td><td><b>N</b></td><td>W (vatas)</td><td>N = A / t</td></tr>
+  <tr><td>Kelias (poslinkis)</td><td><b>s</b></td><td>m</td><td>kiek kūnas pasislinko</td></tr>
+  <tr><td>Aukštis</td><td><b>h</b></td><td>m</td><td>kėlimo aukštis, plokštumos aukštis</td></tr>
+  <tr><td>Nuožulniosios plokštumos ilgis</td><td><b>l</b></td><td>m</td><td>tas pats žymėjimas kaip peties – žiūrėk, apie ką uždavinys</td></tr>
+  <tr><td>Trinties jėga</td><td><b>F<sub>tr</sub></b></td><td>N</td><td>visada prieš judėjimą</td></tr>
+  <tr><td>Naudingumo koeficientas</td><td><b>η</b></td><td>neturi vieneto</td><td>paprastai rašoma procentais: 80 %</td></tr>
+  <tr><td>Kampas</td><td><b>α</b></td><td>° (laipsnis)</td><td>tarp jėgos ir poslinkio arba plokštumos pokrypis</td></tr>
+  <tr><td>Skridinių skaičius</td><td><b>n</b></td><td>vnt.</td><td>kiek kilnojamųjų skridinių turi sistema</td></tr>
+  <tr><td>Potencinė energija</td><td><b>E<sub>p</sub></b></td><td>J</td><td>E<sub>p</sub> = m · g · h</td></tr>
+  <tr><td>Kinetinė energija</td><td><b>E<sub>k</sub></b></td><td>J</td><td>E<sub>k</sub> = (m · v²) / 2</td></tr>
+  <tr><td>Greitis</td><td><b>v</b></td><td>m/s</td><td></td></tr>
+  <tr><td>Laikas</td><td><b>t</b></td><td>s (sekundė)</td><td></td></tr>
+</table>
+
+<h3>Kaip skaitomos graikiškos raidės</h3>
+<table class="data-table">
+  <tr><th>Raidė</th><th>Skaitoma</th><th>Ką žymi šioje temoje</th></tr>
+  <tr><td>α</td><td>alfa</td><td>kampą (jėgos kryptį, plokštumos pokrypį)</td></tr>
+  <tr><td>η</td><td>eta</td><td>naudingumo koeficientą</td></tr>
+  <tr><td>ρ</td><td>rho</td><td>tankį (Slėgio temoje)</td></tr>
+</table>
+
+<div class="callout warn"><span class="ico">⚠️</span><div><span class="co-title">Keturios poros, kurias painioja beveik visi</span>
+<p><b>P ir p:</b> didžioji <b>P</b> – svoris (N), mažoji <b>p</b> – slėgis (Pa, Slėgio temoje).<br>
+<b>N ir n:</b> <b>N</b> – galia (W), <b>n</b> – skridinių skaičius (vnt.).<br>
+<b>s ir S:</b> <b>s</b> – kelias (m), <b>S</b> – plotas (m², Slėgio temoje).<br>
+<b>A, A<sub>n</sub> ir A<sub>v</sub>:</b> <b>A</b> – bet koks darbas, <b>A<sub>n</sub></b> – naudingas, <b>A<sub>v</sub></b> – visas.</p></div></div>
+
+<h3>Ko dažniausiai prašoma užduotyje</h3>
+<div class="grid-3">
+  <div class="mini-card"><h4>Jėgos petys – <b>l</b></h4><p>Vienetas metras (m). Nepalik centimetrų – prieš skaičiuodamas perskaičiuok.</p></div>
+  <div class="mini-card"><h4>Svoris – <b>P</b></h4><p>Vienetas niutonas (N). Masė – m (kg). Svoris randamas P = m · g.</p></div>
+  <div class="mini-card"><h4>Naudingoji dalis – <b>A<sub>n</sub></b> ir <b>A<sub>v</sub></b></h4><p>A<sub>n</sub> – naudingas darbas (P · h), A<sub>v</sub> – visas darbas (F · l).</p></div>
+  <div class="mini-card"><h4>Momentas – <b>M</b></h4><p>Vienetas N·m. Tai jėgos ir peties sandauga, o ne darbas (darbas – J).</p></div>
+  <div class="mini-card"><h4>Naudingumo koeficientas – <b>η</b></h4><p>Vieneto neturi; rašomas procentais. Visada 0 &lt; η &lt; 100 %.</p></div>
+  <div class="mini-card"><h4>Galia – <b>N</b></h4><p>Vienetas vatas (W). 1 kW = 1000 W. Nepainiok su niutonu (N), kuriuo matuojama jėga.</p></div>
+</div>
+
+<details class="reveal"><summary>Pasitikrink: kokia raide žymimas naudingas darbas ir kodėl ne A?</summary><div><p>Naudingas darbas žymimas <b>A<sub>n</sub></b> (indeksas „n“ – nuo žodžio „naudingas“). Raidė A viena pati reiškia bet kokį darbą, o uždavinyje su naudingumo koeficientu reikia skirti, kuris darbas naudingas (A<sub>n</sub> = P · h), o kuris – visas (A<sub>v</sub> = F · l).</p></div></details>
+
+<details class="reveal"><summary>Pasitikrink: ką reiškia užrašas F<sub>tr</sub> = 7,5 N?</summary><div><p>Tai trinties jėga (indeksas „tr“), lygi 7,5 niutono. Toks užrašas dažnai atsiranda skridinio uždavinyje, kai reikia rasti, kiek jėgos „suvalgo“ trintis.</p></div></details>
+`
+},
+
+/* ---------- 16. KAIP SPRĘSTI UŽDAVINIUS ---------- */
 {
 id:'kaip-isspresti',
 title:'Kaip spręsti kontrolinio uždavinius',
@@ -4399,6 +4464,7 @@ html:`
       <li>darbas – A, vienetas J</li>
       <li>galia – N, vienetas W</li>
       <li>naudingumo koeficientas – η, be vieneto</li>
+      <li>visa lentelė su paaiškinimais – sekcijoje <b>„Žymėjimai ir matavimo vienetai“</b></li>
     </ul>
   </div>
 </div>
@@ -4420,12 +4486,12 @@ html:`
 `
 },
 
-/* ---------- 16. SANTRAUKA ---------- */
+/* ---------- 17. SANTRAUKA ---------- */
 {
 id:'santrauka-pm',
 title:'Trumpa temos santrauka',
 html:`
-<div class="callout success"><span class="ico">🧭</span><div><span class="co-title">Svarbiausios mintys</span><p>Paprastieji mechanizmai – svertas, skridinys, nuožulnioji plokštuma, pleištas, sraigtas ir ratas su ašimi – padeda atlikti darbą: sumažina jėgą arba pakeičia jos kryptį. Jie remiasi jėgos momentu M = F · l, o pusiausvyrą aprašo sverto taisyklė F₁l₁ = F₂l₂. Nė vienas mechanizmas nelaimi darbo – kiek laimima jėga, tiek pralaimima keliu. Dėl trinties ir dalių svorio naudingumo koeficientas η = A_n/A_v · 100 % visada mažesnis už 100 %.</p></div></div>
+<div class="callout success"><span class="ico">🧭</span><div><span class="co-title">Svarbiausios mintys</span><p>Paprastieji mechanizmai – svertas, skridinys, nuožulnioji plokštuma, pleištas, sraigtas ir ratas su ašimi – padeda atlikti darbą: sumažina jėgą arba pakeičia jos kryptį. Jie remiasi jėgos momentu M = F · l, o pusiausvyrą aprašo sverto taisyklė F₁l₁ = F₂l₂. Nė vienas mechanizmas nelaimi darbo – kiek laimime jėgos, tiek pralaimime kelio. Dėl trinties ir dalių svorio naudingumo koeficientas η = A_n/A_v · 100 % visada mažesnis už 100 %.</p></div></div>
 
 <div class="grid-3">
   <div class="mini-card"><h4>Jėgos petys ir momentas</h4><p>[[ l ]] – statmuo nuo ašies iki jėgos veikimo linijos. [[ M = F * l ]], vienetas N·m.</p></div>
@@ -4604,7 +4670,7 @@ topic:'auksine-taisykle',
 text:'Kiek darbo galima laimėti naudojant paprastąjį mechanizmą?',
 options:['Tiek, kiek kartų laimima jėga.','2 kartus.','Nė kiek.','Priklauso nuo mechanizmo rūšies.'],
 correct:2,
-explanation:'Tai auksinė mechanikos taisyklė: kiek kartų laimima jėga, tiek kartų pralaimima keliu. Darbas A = F · s nesikeičia, todėl darbo laimėti negalima.'
+explanation:'Tai auksinė mechanikos taisyklė: kiek kartų laimime jėgos, tiek pralaimime kelio. Darbas A = F · s nesikeičia, todėl darbo laimėti negalima.'
 },
 {
 type:'single',
@@ -4715,6 +4781,56 @@ text:'Darbas, kurį atlieka 50 N jėga, paslinkdama kūną 4 m savo kryptimi, ly
 options:['12,5 J','54 J','200 J','2000 J'],
 correct:2,
 explanation:'A = F · s = 50 · 4 = 200 J.'
+},
+
+{
+type:'single',
+topic:'zymejimai',
+text:'Kuria raide žymimas jėgos petys?',
+options:['l','M','F','s'],
+correct:0,
+explanation:'Petys žymimas raide l ir matuojamas metrais. M – jėgos momentas, F – jėga, s – kelias.'
+},
+{
+type:'single',
+topic:'zymejimai',
+text:'Kuria raide žymimas kūno svoris?',
+options:['m','F','P','p'],
+correct:2,
+explanation:'Svoris – P (niutonais). Mažoji m yra masė (kg), p – slėgis (Pa, Slėgio temoje). Svoris randamas P = m · g.'
+},
+{
+type:'single',
+topic:'zymejimai',
+text:'Kuris dydis žymimas raide η (eta)?',
+options:['naudingumo koeficientas','jėgos momentas','trinties jėga','galia'],
+correct:0,
+explanation:'η žymi naudingumo koeficientą. Jis neturi matavimo vieneto ir paprastai rašomas procentais.'
+},
+{
+type:'single',
+topic:'zymejimai',
+text:'Kuria raide žymima galia?',
+options:['N','P','A','M'],
+correct:0,
+explanation:'Galia žymima N ir matuojama vatais (W). P – svoris, A – darbas, M – jėgos momentas. Nepainiok N (galia) su n (skridinių skaičius).'
+},
+{
+type:'single',
+topic:'zymejimai',
+text:'Kuris dydis NETURI matavimo vieneto?',
+options:['jėgos momentas','naudingumo koeficientas','mechaninis darbas','galia'],
+correct:1,
+explanation:'Naudingumo koeficientas η – santykis, todėl vieneto neturi (rašomas %). Momentas – N·m, darbas – J, galia – W.'
+},
+{
+type:'multi',
+pick:2,
+topic:'zymejimai',
+text:'Pažymėkite 2 dydžius, kurių matavimo vienetas yra niutonas (N).',
+options:['jėga F','svoris P','jėgos momentas M','mechaninis darbas A'],
+correct:[0,1],
+explanation:'Niutonas – jėgos vienetas, todėl tinka ir jėga F, ir svoris P (svoris – tai jėga). Momentas matuojamas N·m, darbas – J.'
 },
 
 /* ============ KELI TEISINGI ATSAKYMAI ============ */
@@ -4833,7 +4949,7 @@ statements:[
  {text:'Naudingumo koeficientas apskaičiuojamas η = A_n / A_v · 100 %.',answer:true,note:'η neturi matavimo vieneto.'},
  {text:'Skridiniais galima laimėti darbo.',answer:false,note:'Skridinys laimi jėgą arba keičia kryptį, bet darbo nelaimi.'}
 ],
-explanation:'Kiek laimima jėga, tiek pralaimima keliu – darbas nesikeičia.'
+explanation:'Kiek laimime jėgos, tiek pralaimime kelio – darbas nesikeičia.'
 },
 {
 type:'truefalse',
