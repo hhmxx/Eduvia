@@ -5421,8 +5421,12 @@ explanation:'Kai kampas 30°, aukštis lygus pusei ilgio – todėl laimima 2 ka
           name:'Mechaniniai svyravimai',
           subtitle:'Mechaninis svyravimas, amplitudė, periodas ir dažnis, matematinė svyruoklė, energija svyruojant, laisvieji ir priverstiniai svyravimai, rezonansas.',
           control:{
+            navLabel:'Užduočių lapas',
+            pageTitle:'Užduočių lapas',
+            imgAlt:'užduočių lapo nuotrauka',
+            hint:'Tai klasėje spręstas apibendrinimo užduočių lapas „Mechaniniai svyravimai“ (ne kontrolinis darbas). Norėdami parsisiųsti – spauskite mėlyną mygtuką apatiniame dešiniajame nuotraukos kampe.',
             items:[
-              {label:'Užduočių lapas (apibendrinimas)', file:'kontrolinis/svyravimai-uzduociu-lapas.jpg'}
+              {label:'Užduočių lapas, spręstas klasėje', file:'kontrolinis/svyravimai-uzduociu-lapas.jpg'}
             ]
           },
           sections:[
@@ -7692,7 +7696,7 @@ function applyRoute(){
         document.title='Testas · '+topic.name+' · '+DATA.siteName;
       }else if(parts[2]==='kontrolinis'){
         html=viewControl(subject,topic);
-        document.title='Kontrolinio nuotraukos · '+topic.name+' · '+DATA.siteName;
+        document.title=controlUi(topic).nav+' · '+topic.name+' · '+DATA.siteName;
       }else{
         html=viewNotFound();document.title=DATA.siteName;
       }
@@ -7772,7 +7776,7 @@ function viewSubject(subject){
     const n=(t.sections||[]).length;
     const meta=n+' '+ltPlural(n,'sekcija','sekcijos','sekcijų')+
       ((t.test&&t.test.bank&&t.test.bank.length)?' · yra testas':'')+
-      (hasControl(t)?' · yra kontrolinio nuotraukos':'');
+      (hasControl(t)?' · yra '+controlUi(t).nav.toLowerCase():'');
     return '<a class="topic-card" href="#/'+subject.id+'/'+t.id+'">'+
       '<span class="tc-num">'+(i+1)+'</span>'+
       '<div style="flex:1;min-width:0"><h2>'+escapeHtml(topicMenuName(t))+'</h2>'+
@@ -7809,7 +7813,7 @@ function sideNavHtml(subject,topic,active){
   if(hasTest(topic)||hasControl(topic)){
     extra='<div class="nav-sep"></div>';
     if(hasTest(topic))extra+='<a class="nav-link nav-test'+(active==='testas'?' active':'')+'" href="'+base+'/testas"><span class="nav-num">✓</span><span>Testas</span></a>';
-    if(hasControl(topic))extra+='<a class="nav-link nav-control'+(active==='kontrolinis'?' active':'')+'" href="'+base+'/kontrolinis"><span class="nav-num">📷</span><span>Kontrolinio nuotraukos</span></a>';
+    if(hasControl(topic))extra+='<a class="nav-link nav-control'+(active==='kontrolinis'?' active':'')+'" href="'+base+'/kontrolinis"><span class="nav-num">📷</span><span>'+escapeHtml(controlUi(topic).nav)+'</span></a>';
   }
   return '<aside class="side-nav" id="sideNav" aria-label="Temos navigacija">'+
     '<div class="side-head">'+escapeHtml(subject.name)+' · '+escapeHtml(topicMenuName(topic))+'</div>'+
@@ -7984,9 +7988,19 @@ function ctrlImgFallback(img){
   if(card)card.classList.add('img-missing');
   img.remove();
 }
+function controlUi(topic){
+  const c=(topic&&topic.control)||{};
+  return {
+    nav:c.navLabel||'Kontrolinio nuotraukos',
+    title:c.pageTitle||'Kontrolinio darbo variantai',
+    alt:c.imgAlt||'kontrolinio darbo nuotrauka',
+    hint:c.hint||'Čia galite peržiūrėti originalias kontrolinio darbo nuotraukas. Norėdami parsisiųsti – spauskite mėlyną mygtuką apatiniame dešiniajame kiekvienos nuotraukos kampe.'
+  };
+}
 function viewControl(subject,topic){
   const base='#/'+subject.id+'/'+topic.id;
   const items=(topic.control&&topic.control.items)||[];
+  const cu=controlUi(topic);
   const cards=items.map(function(it,i){
     const ext=it.file.replace(/^.*\./,'');
     const baseName=it.file.replace(/\.[^.]+$/,'');
@@ -7994,21 +8008,21 @@ function viewControl(subject,topic){
     const alt2=baseName+'.jpeg';
     return '<div class="control-card">'+
       '<div class="control-head"><h3>'+escapeHtml(it.label)+'</h3><span class="tag">'+(i+1)+' / '+items.length+'</span></div>'+
-      '<img src="'+it.file+'" alt="'+escapeHtml(it.label)+' – kontrolinio darbo nuotrauka" data-tries="0" data-alt1="'+alt1+'" data-alt2="'+alt2+'" onerror="ctrlImgFallback(this)">'+
+      '<img src="'+it.file+'" alt="'+escapeHtml(it.label)+' – '+escapeHtml(cu.alt)+'" data-tries="0" data-alt1="'+alt1+'" data-alt2="'+alt2+'" onerror="ctrlImgFallback(this)">'+
       '<div class="control-fallback">Nuotrauka dar neįkelta. Įdėkite failą <b>'+escapeHtml(it.file)+'</b> (gali būti ir .png arba .jpeg) į aplanką <b>kontrolinis</b> šalia <b>index.html</b> ir atnaujinkite puslapį.</div>'+
       '<a class="control-dl" href="'+it.file+'" download title="Parsisiųsti nuotrauką" aria-label="Parsisiųsti: '+escapeHtml(it.label)+'">⬇</a>'+
       '</div>';
   }).join('');
-  return mobileBar('Kontrolinio nuotraukos · '+topicMenuName(topic))+
+  return mobileBar(cu.nav+' · '+topicMenuName(topic))+
     '<div class="topic-layout">'+
     sideNavHtml(subject,topic,'kontrolinis')+
     '<main class="topic-main">'+
     '<nav class="crumbs"><a href="#/">Visi dalykai</a><span class="sep">/</span>'+
     '<a href="#/'+subject.id+'">'+escapeHtml(subject.name)+'</a><span class="sep">/</span>'+
-    '<a href="'+base+'">'+escapeHtml(topicMenuName(topic))+'</a><span class="sep">/</span><span>Kontrolinio nuotraukos</span></nav>'+
-    '<header class="topic-head"><h1>Kontrolinio darbo variantai</h1>'+
+    '<a href="'+base+'">'+escapeHtml(topicMenuName(topic))+'</a><span class="sep">/</span><span>'+escapeHtml(cu.nav)+'</span></nav>'+
+    '<header class="topic-head"><h1>'+escapeHtml(cu.title)+'</h1>'+
     '<span class="topic-progress">'+items.length+' '+ltPlural(items.length,'nuotrauka','nuotraukos','nuotraukų')+'</span></header>'+
-    '<p class="control-hint">Čia galite peržiūrėti originalias kontrolinio darbo nuotraukas. Norėdami parsisiųsti – spauskite mėlyną mygtuką apatiniame dešiniajame kiekvienos nuotraukos kampe.</p>'+
+    '<p class="control-hint">'+escapeHtml(cu.hint)+'</p>'+
     '<div class="control-grid">'+cards+'</div>'+
     '<div class="pager">'+
       '<a class="btn ghost" href="'+base+'/testas">🎯 Testas</a>'+
@@ -8050,7 +8064,7 @@ function viewTest(subject,topic){
     '<div class="test-actions">'+
     '<button type="button" class="btn primary btn-lg" id="checkBtn" data-action="check-test">✓ Patikrinti atsakymus</button>'+
     '<button type="button" class="btn ghost" id="retryBtn" data-action="retry-test" hidden>🔄 Bandyti dar kartą (nauji klausimai)</button>'+
-    (hasControl(topic)?'<a class="btn ghost" href="'+base+'/kontrolinis">📷 Kontrolinio nuotraukos</a>':'')+
+    (hasControl(topic)?'<a class="btn ghost" href="'+base+'/kontrolinis">📷 '+escapeHtml(controlUi(topic).nav)+'</a>':'')+
     '</div></main></div>';
 }
 
