@@ -1034,6 +1034,188 @@ function buildMomentArm(){
   );
 }
 
+/* ---------------------------------------------------------------------
+   MECHANINIŲ SVYRAVIMŲ SCHEMOS (SVG)
+   --------------------------------------------------------------------- */
+/* Bangos kreivė: x(t) = A · sin(2π t / T) (arba slopinama, jei decay > 0) */
+function svyWaveD(x0,y0,pps,amp,period,tMax,decay){
+  var d='';var N=Math.round(tMax*40);
+  for(var i=0;i<=N;i++){
+    var t=tMax*i/N;
+    var x=x0+t*pps;
+    var env=decay?Math.exp(-decay*t):1;
+    var y=y0-amp*env*Math.sin(2*Math.PI*t/period);
+    d+=(i?'L':'M')+x.toFixed(1)+','+y.toFixed(1);
+  }
+  return d;
+}
+function svyHatch(x1,x2,y,step){
+  var s='';
+  for(var x=x1;x<=x2;x+=step){ s+='<line x1="'+x+'" y1="'+y+'" x2="'+(x+12)+'" y2="'+(y-14)+'" stroke="'+PM_GREY+'" stroke-width="2"/>'; }
+  return s;
+}
+
+/* Svyravimo grafikas su pažymėta amplitude x_m ir periodu T */
+function buildSvyGraph(){
+  var x0=70,y0=160,pps=60,amp=62,per=4,tMax=8;
+  var wave=svyWaveD(x0,y0,pps,amp,per,tMax,0);
+  var ticks='',dots='',k;
+  for(k=1;k<=8;k++){
+    var tx=x0+k*pps;
+    ticks+='<line x1="'+tx+'" y1="'+y0+'" x2="'+tx+'" y2="'+(y0+5)+'" stroke="'+PM_GREY+'" stroke-width="1.3"/>'+
+      '<text x="'+tx+'" y="'+(y0+21)+'" text-anchor="middle" font-size="12.5" fill="currentColor">'+k+'</text>';
+  }
+  for(k=0;k<=4;k++){ dots+='<circle cx="'+(x0+k*2*pps)+'" cy="'+y0+'" r="4" fill="'+PM_TEAL+'"/>'; }
+  var p1x=x0+pps, p2x=x0+5*pps, py=y0-amp;
+  return pmSvg(620,300,'Svyravimo grafikas: x priklausomybė nuo t, pažymėta amplitudė ir periodas',
+    '<defs>'+pmMarker('svyTealG',PM_TEAL,6)+pmMarker('svyBlueG',PM_BLUE,6)+pmMarker('svyRedG',PM_RED,6)+'</defs>'+
+    '<line x1="'+x0+'" y1="252" x2="'+x0+'" y2="40" stroke="'+PM_GREY+'" stroke-width="2"/>'+
+    '<path d="M'+x0+',40 l-6,12 h12 z" fill="'+PM_GREY+'"/>'+
+    '<line x1="54" y1="'+y0+'" x2="596" y2="'+y0+'" stroke="'+PM_GREY+'" stroke-width="2"/>'+
+    '<path d="M596,'+y0+' l-12,-6 v12 z" fill="'+PM_GREY+'"/>'+
+    '<text x="'+x0+'" y="24" text-anchor="middle" font-size="14" font-weight="700" fill="currentColor">x, m</text>'+
+    '<text x="604" y="'+(y0-12)+'" text-anchor="end" font-size="14" font-weight="700" fill="currentColor">t, s</text>'+
+    ticks+dots+
+    '<path d="'+wave+'" fill="none" stroke="'+PM_TEAL+'" stroke-width="3"/>'+
+    '<line x1="'+p1x+'" y1="'+(y0-4)+'" x2="'+p1x+'" y2="'+(py+6)+'" stroke="'+PM_BLUE+'" stroke-width="2" marker-start="url(#svyBlueG)" marker-end="url(#svyBlueG)"/>'+
+    '<text x="'+(p1x+10)+'" y="'+(y0-28)+'" font-size="15" font-weight="700" fill="'+PM_BLUE+'">'+svgSub('x','m')+'</text>'+
+    '<line x1="'+p1x+'" y1="'+(py-24)+'" x2="'+p2x+'" y2="'+(py-24)+'" stroke="'+PM_RED+'" stroke-width="2" marker-start="url(#svyRedG)" marker-end="url(#svyRedG)"/>'+
+    '<line x1="'+p2x+'" y1="'+(py-30)+'" x2="'+p2x+'" y2="'+(py-4)+'" stroke="'+PM_RED+'" stroke-width="1.4" stroke-dasharray="4 3"/>'+
+    '<text x="'+((p1x+p2x)/2)+'" y="'+(py-32)+'" text-anchor="middle" font-size="16" font-weight="700" fill="'+PM_RED+'">T</text>'+
+    '<text x="310" y="290" text-anchor="middle" font-size="12.5" fill="currentColor" opacity=".8">Taškai – pusiausvyros padėtis (x = 0)</text>'
+  );
+}
+
+/* Grafikas skaitymui (kaip užduočių lape): x, m nuo t, s; A = 1 m, T = 4 s */
+function buildSvyGraphRead(){
+  var x0=96,y0=160,pps=58,amp=62,per=4,tMax=8.15;
+  var wave=svyWaveD(x0,y0,pps,amp,per,tMax,0);
+  var ticks='',k;
+  for(k=0;k<=8;k++){
+    var tx=x0+k*pps;
+    ticks+='<line x1="'+tx+'" y1="'+y0+'" x2="'+tx+'" y2="'+(y0+5)+'" stroke="'+PM_GREY+'" stroke-width="1.3"/>'+
+      (k?'<text x="'+tx+'" y="'+(y0+21)+'" text-anchor="middle" font-size="13" fill="currentColor">'+k+'</text>':'');
+  }
+  return pmSvg(620,300,'Svyravimo grafikas: x, m priklausomybė nuo laiko t, s',
+    '<line x1="'+x0+'" y1="252" x2="'+x0+'" y2="42" stroke="'+PM_GREY+'" stroke-width="2"/>'+
+    '<path d="M'+x0+',42 l-6,12 h12 z" fill="'+PM_GREY+'"/>'+
+    '<line x1="58" y1="'+y0+'" x2="596" y2="'+y0+'" stroke="'+PM_GREY+'" stroke-width="2"/>'+
+    '<path d="M596,'+y0+' l-12,-6 v12 z" fill="'+PM_GREY+'"/>'+
+    '<text x="66" y="30" text-anchor="middle" font-size="14" font-weight="700" fill="currentColor">x, m</text>'+
+    '<text x="604" y="'+(y0+22)+'" text-anchor="end" font-size="14" font-weight="700" fill="currentColor">t, s</text>'+
+    '<line x1="'+(x0-6)+'" y1="'+(y0-amp)+'" x2="'+(x0+6)+'" y2="'+(y0-amp)+'" stroke="'+PM_GREY+'" stroke-width="1.3"/>'+
+    '<text x="'+(x0-12)+'" y="'+(y0-amp+5)+'" text-anchor="end" font-size="13" fill="currentColor">1</text>'+
+    '<line x1="'+(x0-6)+'" y1="'+(y0+amp)+'" x2="'+(x0+6)+'" y2="'+(y0+amp)+'" stroke="'+PM_GREY+'" stroke-width="1.3"/>'+
+    '<text x="'+(x0-12)+'" y="'+(y0+amp+5)+'" text-anchor="end" font-size="13" fill="currentColor">−1</text>'+
+    '<text x="'+(x0-10)+'" y="'+(y0+20)+'" text-anchor="end" font-size="13" fill="currentColor">0</text>'+
+    ticks+
+    '<path d="'+wave+'" fill="none" stroke="currentColor" stroke-width="3"/>'
+  );
+}
+
+/* Slopinamieji svyravimai */
+function buildSvyDamped(){
+  var x0=70,y0=132,pps=58,amp=56,per=1.7,tMax=8;
+  var wave=svyWaveD(x0,y0,pps,amp,per,tMax,0.33);
+  return pmSvg(620,250,'Slopinamieji svyravimai: amplitude laikui begant mazeja',
+    '<line x1="'+x0+'" y1="232" x2="'+x0+'" y2="34" stroke="'+PM_GREY+'" stroke-width="2"/>'+
+    '<line x1="56" y1="'+y0+'" x2="596" y2="'+y0+'" stroke="'+PM_GREY+'" stroke-width="2"/>'+
+    '<path d="M596,'+y0+' l-12,-6 v12 z" fill="'+PM_GREY+'"/>'+
+    '<text x="'+x0+'" y="24" text-anchor="middle" font-size="13.5" font-weight="700" fill="currentColor">x, m</text>'+
+    '<text x="600" y="'+(y0-12)+'" text-anchor="end" font-size="13.5" font-weight="700" fill="currentColor">t, s</text>'+
+    '<path d="'+wave+'" fill="none" stroke="'+PM_RED+'" stroke-width="2.6"/>'+
+    '<text x="310" y="240" text-anchor="middle" font-size="12.5" fill="currentColor" opacity=".8">Amplitudė laikui bėgant mažėja – svyravimai slopinami</text>'
+  );
+}
+
+/* Matematinė svyruoklė: siūlas, rutuliukas, pusiausvyros padėtis ir grąžinanti jėga */
+function buildSvyPendulum(){
+  var ox=280,oy=36,L=220,ang=32*Math.PI/180;
+  var bx=ox-L*Math.sin(ang), by=oy+L*Math.cos(ang);
+  var mx=ox+L*Math.sin(ang);
+  var bottom=oy+L;
+  var arcA='M'+bx.toFixed(1)+','+by.toFixed(1)+' A'+L+','+L+' 0 0 0 '+mx.toFixed(1)+','+by.toFixed(1);
+  return pmSvg(560,332,'Matematine svyruokle: rutuliukas ant siulo, pusiausvyros padeitis ir grazinanti jega',
+    '<defs>'+pmMarker('svyRedP',PM_RED,7)+'</defs>'+
+    '<line x1="110" y1="'+oy+'" x2="450" y2="'+oy+'" stroke="'+PM_GREY+'" stroke-width="4"/>'+
+    svyHatch(122,432,oy,36)+
+    '<circle cx="'+ox+'" cy="'+oy+'" r="5" fill="'+PM_GREY+'"/>'+
+    '<path d="'+arcA+'" fill="none" stroke="'+PM_TEAL+'" stroke-width="1.6" stroke-dasharray="5 4" opacity=".8"/>'+
+    '<line x1="'+ox+'" y1="'+oy+'" x2="'+mx.toFixed(1)+'" y2="'+by.toFixed(1)+'" stroke="'+PM_GREY+'" stroke-width="1.6" stroke-dasharray="5 4"/>'+
+    '<circle cx="'+mx.toFixed(1)+'" cy="'+by.toFixed(1)+'" r="17" fill="none" stroke="'+PM_TEAL+'" stroke-width="2" stroke-dasharray="5 4"/>'+
+    '<line x1="'+ox+'" y1="'+oy+'" x2="'+ox+'" y2="'+bottom+'" stroke="'+PM_TEAL+'" stroke-width="1.6" stroke-dasharray="5 4"/>'+
+    '<line x1="'+ox+'" y1="'+oy+'" x2="'+bx.toFixed(1)+'" y2="'+by.toFixed(1)+'" stroke="currentColor" stroke-width="2.2"/>'+
+    '<circle cx="'+ox+'" cy="'+bottom+'" r="17" fill="rgba(15,118,110,.18)" stroke="'+PM_TEAL+'" stroke-width="2.4"/>'+
+    '<line x1="'+bx.toFixed(1)+'" y1="'+by.toFixed(1)+'" x2="'+ox+'" y2="'+by.toFixed(1)+'" stroke="'+PM_BLUE+'" stroke-width="1.5" stroke-dasharray="4 3"/>'+
+    '<circle cx="'+bx.toFixed(1)+'" cy="'+by.toFixed(1)+'" r="17" fill="'+PM_TEAL+'" fill-opacity=".85" stroke="'+PM_TEAL+'" stroke-width="2"/>'+
+    '<line x1="'+bx.toFixed(1)+'" y1="'+by.toFixed(1)+'" x2="'+(bx+48).toFixed(1)+'" y2="'+(by+30).toFixed(1)+'" stroke="'+PM_RED+'" stroke-width="3.2" marker-end="url(#svyRedP)"/>'+
+    '<path d="M255.6,75 A46,46 0 0 1 280,82" fill="none" stroke="currentColor" stroke-width="1.4"/>'+
+    '<text x="258" y="66" font-size="14" font-weight="700" fill="currentColor">α</text>'+
+    '<text x="197" y="124" font-size="16" font-weight="700" fill="'+PM_TEAL+'">l</text>'+
+    '<text x="'+((bx+ox)/2).toFixed(1)+'" y="'+(by-8).toFixed(1)+'" text-anchor="middle" font-size="14" font-weight="700" fill="'+PM_BLUE+'">'+svgSub('x','m')+'</text>'+
+    '<text x="'+(bx+62).toFixed(1)+'" y="'+(by+46).toFixed(1)+'" font-size="16" font-weight="700" fill="'+PM_RED+'">F</text>'+
+    '<text x="'+ox+'" y="292" text-anchor="middle" font-size="13" font-weight="700" fill="'+PM_TEAL+'">pusiausvyros padėtis</text>'+
+    '<text x="'+ox+'" y="318" text-anchor="middle" font-size="12" fill="currentColor" opacity=".8">F – jėga, grąžinanti rutuliuką į pusiausvyros padėtį</text>'
+  );
+}
+
+/* Energija svyruojant: 1 ir 3 – kraštinės padėtys, 2 – pusiausyros padėtis */
+function buildSvyEnergy(){
+  var ox=300,oy=36,L=160,a=34*Math.PI/180;
+  var lx=ox-L*Math.sin(a), ly=oy+L*Math.cos(a);
+  var rx=ox+L*Math.sin(a), mid=oy+L;
+  return pmSvg(600,356,'Energija svyruojant: krastineje padetyje potencine energija didziausia, pusiausvyros padetyje kinetine',
+    '<line x1="150" y1="'+oy+'" x2="450" y2="'+oy+'" stroke="'+PM_GREY+'" stroke-width="4"/>'+
+    svyHatch(162,432,oy,36)+
+    '<circle cx="'+ox+'" cy="'+oy+'" r="5" fill="'+PM_GREY+'"/>'+
+    '<path d="M'+lx.toFixed(1)+','+ly.toFixed(1)+' A'+L+','+L+' 0 0 0 '+rx.toFixed(1)+','+ly.toFixed(1)+'" fill="none" stroke="'+PM_GREY+'" stroke-width="1.5" stroke-dasharray="5 4" opacity=".8"/>'+
+    '<line x1="'+ox+'" y1="'+oy+'" x2="'+lx.toFixed(1)+'" y2="'+ly.toFixed(1)+'" stroke="'+PM_GREY+'" stroke-width="1.6"/>'+
+    '<line x1="'+ox+'" y1="'+oy+'" x2="'+rx.toFixed(1)+'" y2="'+ly.toFixed(1)+'" stroke="'+PM_GREY+'" stroke-width="1.6"/>'+
+    '<line x1="'+ox+'" y1="'+oy+'" x2="'+ox+'" y2="'+mid+'" stroke="'+PM_TEAL+'" stroke-width="1.6"/>'+
+    '<circle cx="'+lx.toFixed(1)+'" cy="'+ly.toFixed(1)+'" r="15" fill="'+PM_STEEL+'"/>'+
+    '<circle cx="'+rx.toFixed(1)+'" cy="'+ly.toFixed(1)+'" r="15" fill="'+PM_STEEL+'"/>'+
+    '<circle cx="'+ox+'" cy="'+mid+'" r="15" fill="'+PM_TEAL+'" fill-opacity=".85"/>'+
+    '<text x="'+(lx-22).toFixed(1)+'" y="'+(ly+5).toFixed(1)+'" text-anchor="end" font-size="16" font-weight="800" fill="currentColor">1</text>'+
+    '<text x="'+(rx+22).toFixed(1)+'" y="'+(ly+5).toFixed(1)+'" text-anchor="start" font-size="16" font-weight="800" fill="currentColor">3</text>'+
+    '<text x="'+(ox+22)+'" y="'+(mid+6)+'" text-anchor="start" font-size="16" font-weight="800" fill="'+PM_TEAL+'">2</text>'+
+    '<text x="300" y="268" text-anchor="middle" font-size="13.5" fill="currentColor">1, 3 – kraštinė padėtis: '+svgSub('E','k')+' = 0, '+svgSub('E','p')+' didžiausia</text>'+
+    '<text x="300" y="294" text-anchor="middle" font-size="13.5" fill="currentColor">2 – pusiausvyros padėtis: '+svgSub('E','p')+' = 0, '+svgSub('E','k')+' didžiausia</text>'+
+    '<text x="300" y="330" text-anchor="middle" font-size="12" fill="currentColor" opacity=".8">Svyruojant kinetinė energija virsta potencine ir atvirkščiai</text>'
+  );
+}
+
+/* Svyruojančio rutuliuko padėtys 1–5 (kaip užduočių lape) */
+function buildSvyBobPoints(){
+  var ox=300,oy=54,L=170;
+  var dg=[84,46,0,-46,-84];
+  var names=['1','2','3','4','5'];
+  var pts=[],i;
+  for(i=0;i<dg.length;i++){
+    var a=dg[i]*Math.PI/180;
+    pts.push([ox-L*Math.sin(a), oy+L*Math.cos(a)]);
+  }
+  var threads='',arc='',labels='';
+  for(i=0;i<pts.length;i++){
+    threads+='<line x1="'+ox+'" y1="'+oy+'" x2="'+pts[i][0].toFixed(1)+'" y2="'+pts[i][1].toFixed(1)+'" stroke="'+PM_GREY+'" stroke-width="1.5"/>';
+  }
+  arc='M'+pts[0][0].toFixed(1)+','+pts[0][1].toFixed(1)+' A'+L+','+L+' 0 0 0 '+pts[4][0].toFixed(1)+','+pts[4][1].toFixed(1);
+  labels='<text x="'+(pts[0][0]-26).toFixed(1)+'" y="'+(pts[0][1]+5).toFixed(1)+'" text-anchor="end" font-size="16" font-weight="800" fill="currentColor">1</text>'+
+    '<text x="'+(pts[1][0]-24).toFixed(1)+'" y="'+(pts[1][1]+24).toFixed(1)+'" text-anchor="end" font-size="16" font-weight="800" fill="currentColor">2</text>'+
+    '<text x="'+ox+'" y="'+(pts[2][1]+40).toFixed(1)+'" text-anchor="middle" font-size="16" font-weight="800" fill="currentColor">3</text>'+
+    '<text x="'+(pts[3][0]+24).toFixed(1)+'" y="'+(pts[3][1]+24).toFixed(1)+'" text-anchor="start" font-size="16" font-weight="800" fill="currentColor">4</text>'+
+    '<text x="'+(pts[4][0]+26).toFixed(1)+'" y="'+(pts[4][1]+5).toFixed(1)+'" text-anchor="start" font-size="16" font-weight="800" fill="currentColor">5</text>';
+  var bobs='';
+  for(i=0;i<pts.length;i++){
+    bobs+='<circle cx="'+pts[i][0].toFixed(1)+'" cy="'+pts[i][1].toFixed(1)+'" r="17" fill="'+PM_STEEL+'" stroke="#475569" stroke-width="2"/>';
+  }
+  return pmSvg(600,290,'Svyruojancio rutuliuko padeitys 1-5',
+    '<line x1="120" y1="'+oy+'" x2="480" y2="'+oy+'" stroke="'+PM_GREY+'" stroke-width="4"/>'+
+    svyHatch(132,462,oy,36)+
+    '<rect x="256" y="'+(oy-22)+'" width="88" height="16" rx="3" fill="'+PM_STEEL+'"/>'+
+    '<path d="'+arc+'" fill="none" stroke="'+PM_TEAL+'" stroke-width="1.5" stroke-dasharray="5 4" opacity=".8"/>'+
+    threads+bobs+labels
+  );
+}
 
 const FIGS={
   hill:buildHill(),
@@ -1057,7 +1239,13 @@ const FIGS={
   pmPulleyFixed:buildPulleyFixed(),
   pmPulleyMovable:buildPulleyMovable(),
   pmIncline:buildIncline(),
-  pmMomentArm:buildMomentArm()
+  pmMomentArm:buildMomentArm(),
+  svyGraph:buildSvyGraph(),
+  svyGraphRead:buildSvyGraphRead(),
+  svyDamped:buildSvyDamped(),
+  svyPendulum:buildSvyPendulum(),
+  svyEnergy:buildSvyEnergy(),
+  svyBobPoints:buildSvyBobPoints()
 };
 
 /* ---------------------------------------------------------------------
@@ -5227,8 +5415,936 @@ explanation:'Kai kampas 30°, aukštis lygus pusei ilgio – todėl laimima 2 ka
 }
             ]
           }
-        }
+        },
+{
+          id:'svyravimai',
+          name:'Mechaniniai svyravimai',
+          subtitle:'Mechaninis svyravimas, amplitudė, periodas ir dažnis, matematinė svyruoklė, energija svyruojant, laisvieji ir priverstiniai svyravimai, rezonansas.',
+          control:{
+            items:[
+              {label:'Užduočių lapas (apibendrinimas)', file:'kontrolinis/svyravimai-uzduociu-lapas.jpg'}
+            ]
+          },
+          sections:[
 
+/* ---------- 1. KAS YRA MECHANINIS SVYRAVIMAS? ---------- */
+{
+id:'kas-yra-svyravimas',
+title:'Kas yra mechaninis svyravimas?',
+html:`
+<p><b>Mechaninis svyravimas</b> – tai laikui bėgant <b>periodiškai pasikartojantis</b> kūno judėjimas: kūnas juda ta pačia trajektorija pakaitomis į priešingas puses pusiausvyros padėties atžvilgiu.</p>
+
+<div class="callout info"><span class="ico">📌</span><div><span class="co-title">Svyravimų pavyzdžiai</span><p>Laikrodis, gitaros styga, medžio šaka.</p></div></div>
+
+<p>Būdingas svyravimo požymis – <b>periodiškumas</b>: judėjimas dėsningai kartojasi po to paties laiko tarpo.</p>
+
+<h3>Pagrindinė sąlyga</h3>
+<p>Kad kūnas svyruotų, jį reikia išvesti iš pusiausvyros padėties. Tada jį turi veikti jėga, kuri <b>grąžina kūną į pusiausvyros padėtį</b>.</p>
+<p>Ant siūlo pakabintą rutuliuką išvedus į šoną, jį veikia jėga, traukianti atgal į pusiausvyros padėtį. Rutuliukas ją pralekia, nukrypsta į kitą pusę – ir taip svyruoja.</p>
+
+<div class="figure">${FIGS.svyPendulum}<div class="fig-caption">Rutuliuką veikia jėga F, grąžinanti jį į pusiausvyros padėtį. x_m – nuokrypis nuo pusiausvyros padėties.</div></div>
+
+<h3>Svyravimo grafikas</h3>
+<p>Jei kiekvienu laiko momentu pažymėsime kūno nuokrypį nuo pusiausvyros padėties, gausime <b>svyravimo grafiką</b> – banguotą kreivę.</p>
+<div class="figure">${FIGS.svyGraph}<div class="fig-caption">Svyravimo grafikas: x – nuokrypis nuo pusiausvyros padėties (m), t – laikas (s). Taškai ant ašies – pusiausvyros padėtis (x = 0).</div></div>
+
+<div class="callout tip"><span class="ico">🧠</span><div><span class="co-title">Kaip atpažinti svyravimą</span><p>Judėjimas turi kartotis po vienodo laiko tarpo ir vykti pirmyn ir atgal apie tą pačią pusiausvyros padėtį. Pavyzdžiui, nuo kalno žemyn riedantis akmuo nesvyruoja – jis juda tik viena kryptimi.</p></div></div>
+`
+},
+
+/* ---------- 2. AMPLITUDĖ, PERIODAS, DAŽNIS ---------- */
+{
+id:'amplitude-periodas-daznis',
+title:'Amplitudė, periodas, dažnis',
+html:`
+<p>Bet kurį svyravimą apibūdina trys dydžiai: <b>amplitudė</b>, <b>periodas</b> ir <b>dažnis</b>.</p>
+
+<div class="grid-3">
+  <div class="mini-card"><h4>Svyravimo amplitudė</h4><p>Didžiausias kūno nuokrypis nuo pusiausvyros padėties. Žymima [[ x_m ]], matuojama metrais: [[ [x_m] = 1 m ]].</p></div>
+  <div class="mini-card"><h4>Svyravimo periodas</h4><p>Laiko tarpas, per kurį įvyksta vienas svyravimas. Žymimas [[ T ]], matuojamas sekundėmis: [[ [T] = 1 s ]].</p></div>
+  <div class="mini-card"><h4>Svyravimo dažnis</h4><p>Svyravimų skaičius per 1 sekundę. Žymimas [[ f ]] (kartais [[ nu ]]), matuojamas hercais: [[ [f] = 1 Hz ]].</p></div>
+</div>
+
+<h3>Formulės</h3>
+<div class="formula-grid">
+  <div class="formula-card"><h4>Svyravimo periodas</h4><div class="formula">[[ T = t / n ]]</div><p class="muted" style="margin:0;font-size:.9rem">t – laikas (s), n – svyravimų skaičius</p></div>
+  <div class="formula-card"><h4>Svyravimo dažnis</h4><div class="formula">[[ f = n / t ]]</div><p class="muted" style="margin:0;font-size:.9rem">n – svyravimų skaičius, t – laikas (s)</p></div>
+  <div class="formula-card"><h4>Dažnis ir periodas</h4><div class="formula">[[ f = 1 / T ]] ir [[ T = 1 / f ]]</div><p class="muted" style="margin:0;font-size:.9rem">dažnis – atvirkštinis dydis periodui</p></div>
+</div>
+
+<div class="figure">${FIGS.svyGraph}<div class="fig-caption">Amplitudė x_m – aukštis nuo pusiausvyros padėties iki bangos viršūnės. Periodas T – laikas tarp dviejų gretimų viršūnių.</div></div>
+
+<div class="callout info"><span class="ico">📐</span><div><span class="co-title">Hercas</span><p>1 Hz – tai vienas svyravimas per 1 sekundę. 1 kHz = 1000 Hz.</p></div></div>
+
+<h3>Pavyzdys</h3>
+<div class="card">
+<p>Per 15 s kūnas atlieka 3 svyravimus. Rask svyravimo periodą ir dažnį.</p>
+${rd(['T','f'],['t = 15 s','n = 3'])}
+<ol class="steps">
+  <li>[[ T = t / n = 15 / 3 = 5 s ]]</li>
+  <li>[[ f = n / t = 3 / 15 = 0,2 Hz ]] (arba [[ f = 1 / T = 1 / 5 = 0,2 Hz ]])</li>
+</ol>
+<p class="rd-ans"><b>Ats.:</b> T = 5 s, f = 0,2 Hz.</p>
+</div>
+
+<div class="callout tip"><span class="ico">🛤️</span><div><span class="co-title">Kelias per periodą</span><p>Per vieną periodą kūnas nueina kelią, lygų <b>4 amplitudei</b>: 0 → +A → 0 → −A → 0. Per pusę periodo – 2A, o per ketvirtį periodo – A.</p></div></div>
+`
+},
+
+/* ---------- 3. MATEMATINĖ SVYRUKLĖ ---------- */
+{
+id:'matematine-svyruokle',
+title:'Matematinė svyruoklė',
+html:`
+<p><b>Matematinė svyruoklė</b> (švytuoklė) – tai mažas kūnas (rutuliukas), pakabintas ant ilgo, lengvo ir netampraus siūlo, kurio matmenų galima nepaisyti – jie daug kartų mažesni už siūlo ilgį. Ji svyruoja apie pusiausvyros padėtį nedideliu kampu – apie 15°.</p>
+
+<div class="formula-card">
+  <h4>Matematinės svyruoklės periodo formulė (sąsiuvinyje – Tomsono formulė)</h4>
+  <div class="formula">[[ T = 2 pi sqrt(l / g) ]]</div>
+  <dl class="symbols">
+    <dt>T</dt><dd>svyravimo periodas (s)</dd>
+    <dt>l</dt><dd>siūlo ilgis (m)</dd>
+    <dt>g</dt><dd>laisvojo kritimo pagreitis: 9,8 m/s² (uždaviniuose galima imti 10 m/s²)</dd>
+    <dt>π</dt><dd>3,14</dd>
+  </dl>
+</div>
+
+<p>Iš šios formulės gauname kitas:</p>
+<div class="formula-grid">
+  <div class="formula-card"><h4>Periodo kvadratas</h4><div class="formula">[[ T^2 = 4 pi^2 * l / g ]]</div></div>
+  <div class="formula-card"><h4>Siūlo ilgis</h4><div class="formula">[[ l = T^2 * g / 4 pi^2 ]]</div></div>
+  <div class="formula-card"><h4>Laisvojo kritimo pagreitis</h4><div class="formula">[[ g = 4 pi^2 * l / T^2 ]]</div></div>
+</div>
+
+<div class="callout warn"><span class="ico">⚠️</span><div><span class="co-title">Dažna klaida</span><p>Siūlo ilgį į formulę reikia įrašyti <b>metrais</b>: 25 cm = 0,25 m. Jei uždavinyje g nepateiktas – imk 9,8 m/s², o jei parašyta imti 10 m/s² – imk 10.</p></div></div>
+
+<h3>Pavyzdys</h3>
+<div class="card">
+<p>Matematinės svyruoklės siūlo ilgis 25 cm. Koks jos svyravimo periodas? (g = 10 m/s², π = 3,14)</p>
+${rd(['T'],['l = 25 cm','g = 10 m/s²','pi = 3,14'])}
+<ol class="steps">
+  <li>Perskaičiuojame ilgį į metrus: l = 25 cm = 0,25 m.</li>
+  <li>[[ T = 2 * 3,14 * sqrt(0,25 / 10) = 6,28 * sqrt(0,025) ]]</li>
+  <li>[[ T ~= 6,28 * 0,158 ~= 1 s ]]</li>
+</ol>
+<p class="rd-ans"><b>Ats.:</b> T ≈ 1 s.</p>
+</div>
+
+<div class="callout tip"><span class="ico">💡</span><div><span class="co-title">Ką verta įsiminti</span><p>Kuo ilgesnis siūlas, tuo ilgesnis periodas (ir mažesnis dažnis). Periodas nepriklauso nuo rutuliuko masės ir nuo amplitudės, jei kampas nedidelis.</p></div></div>
+
+<details class="reveal"><summary>Pasitikrink: siūlo ilgis 24,8 m, g = 9,8 m/s². Koks periodas?</summary><div><p>[[ l / g = 24,8 / 9,8 ~= 2,53 ]], todėl [[ T = 2 * 3,14 * sqrt(2,53) = 6,28 * 1,59 ~= 10 s ]]. Ats.: T ≈ 10 s.</p></div></details>
+`
+},
+
+/* ---------- 4. ENERGIJA SVYRUOJANT ---------- */
+{
+id:'energija-svyruojant',
+title:'Energija svyruojant',
+html:`
+<p>Svyruojantis kūnas turi ir <b>potencinę</b>, ir <b>kinetinę</b> energiją. Svyruojant jos nuolat keičiasi vietomis: potencinė energija virsta kinetine, o kinetinė – potencine.</p>
+
+<div class="figure">${FIGS.svyEnergy}<div class="fig-caption">Kraštinėse padėtyse (1 ir 3) rutuliukas akimirksniui sustoja: E_k = 0, o E_p didžiausia. Pusiausvyros padėtyje (2) E_p = 0, o E_k didžiausia.</div></div>
+
+<table class="data-table">
+  <tr><th>Padėtis</th><th>Greitis</th><th>Kinetinė energija E_k</th><th>Potencinė energija E_p</th></tr>
+  <tr><td>Kraštinė (didžiausias nuokrypis)</td><td>0 (kūnas akimirksniui sustoja)</td><td>0</td><td>didžiausia</td></tr>
+  <tr><td>Pusiausvyros</td><td>didžiausias</td><td>didžiausia</td><td>0</td></tr>
+</table>
+
+<div class="callout info"><span class="ico">🔁</span><div><span class="co-title">Pilnutinė energija</span><p>Kai energijos nuostolių (trinties) nepaisome, <b>pilnutinė mechaninė energija</b> [[ E = E_k + E_p ]] visą laiką lieka ta pati: kiek sumažėja vienos, tiek pat padidėja kitos.</p></div></div>
+
+<h3>Pavyzdys</h3>
+<div class="card">
+<p>Ant siūlo pakabinto svyruojančio rutuliuko didžiausia potencinė energija 2 J, o didžiausia kinetinė energija – taip pat 2 J. Kaip svyruojant kinta pilnutinė energija?</p>
+<ol class="steps">
+  <li>Kraštinėje padėtyje: E_p = 2 J, E_k = 0, todėl E = 2 + 0 = 2 J.</li>
+  <li>Pusiausvyros padėtyje: E_p = 0, E_k = 2 J, todėl E = 0 + 2 = 2 J.</li>
+  <li>Bet kurioje kitoje padėtyje E_k + E_p taip pat lygi 2 J – pilnutinė energija nekinta.</li>
+</ol>
+<p class="rd-ans"><b>Ats.:</b> pilnutinė energija visą laiką nekinta ir yra lygi 2 J.</p>
+</div>
+`
+},
+/* ---------- 5. LAISVIEJI IR PRIVERSTINIAI SVYRAVIMAI. REZONANSAS ---------- */
+{
+id:'laisvieji-ir-priverstiniai',
+title:'Laisvieji ir priverstiniai svyravimai. Rezonansas',
+html:`
+<div class="grid-2">
+  <div class="mini-card"><h4>Laisvieji svyravimai</h4><p>Svyravimai, kurie vyksta veikiant tik <b>vidinėms</b> jėgoms (neveikiant išorinėms jėgoms). Pvz., ant siūlo pakabintas rutuliukas, išvestas į šoną ir paleistas.</p></div>
+  <div class="mini-card"><h4>Priverstiniai svyravimai</h4><p>Svyravimai, kuriuos sukelia <b>išorinės periodinės jėgos</b>. Pvz., sūpynės, kurias kas kartą stumiame.</p></div>
+</div>
+
+<p><b>Slopinamieji svyravimai</b> – tai svyravimai, kurių <b>amplitudė laikui bėgant mažėja</b>: dėl trinties ir pasipriešinimo laisvieji svyravimai palaipsniui nurimsta.</p>
+
+<div class="figure">${FIGS.svyDamped}<div class="fig-caption">Slopinamieji svyravimai: kuo toliau, tuo mažesnė amplitudė – svyravimai nurimsta.</div></div>
+
+<div class="callout info"><span class="ico">🔔</span><div><span class="co-title">Mechaninis rezonansas</span><p>Tai reiškinys, kai priverstinių svyravimų <b>amplitudė staigiai padidėja</b> – taip atsitinka, kai išorinės jėgos dažnis sutampa su sistemos savuoju svyravimų dažniu.</p></div></div>
+
+<h3>Poveikiai</h3>
+<div class="grid-2">
+  <div class="mini-card"><h4>✅ Teigiami</h4><ul>
+    <li><b>Sūpynės</b> – stumdami jas tinkamu ritmu jas išjudiname vis stipriau.</li>
+    <li><b>Muzikos instrumentai</b> – rezonansas sustiprina gitaros stygos garsą.</li>
+    <li><b>Garso kolonėlės</b> – rezonansas padeda sustiprinti tam tikrus garso dažnius.</li>
+  </ul></div>
+  <div class="mini-card"><h4>⚠️ Neigiami</h4><ul>
+    <li><b>Tiltai</b> – gali sukelti stiprius tilto svyravimus ir net jo griūtį.</li>
+    <li><b>Pastatai</b> – per žemės drebėjimus rezonansas gali sustiprinti pastato svyravimus.</li>
+    <li><b>Automobiliai</b> – rezonansas gali sukelti stipresnę dalių vibraciją ir jų gedimus.</li>
+  </ul></div>
+</div>
+`
+},
+
+/* ---------- 6. KAIP SPRĘSTI UŽDAVINIUS ---------- */
+{
+id:'kaip-isspresti',
+title:'Kaip spręsti uždavinius',
+html:`
+<p>Uždaviniuose paprastai reikia rasti vieną iš dydžių: periodą T, dažnį f, laiką t, svyravimų skaičių n arba siūlo ilgį l.</p>
+
+<table class="data-table">
+  <tr><th>Ko ieškome</th><th>Formulė</th><th>Pastaba</th></tr>
+  <tr><td>Periodo T</td><td>[[ T = t / n ]] arba [[ T = 1 / f ]]</td><td>t – visas laikas, n – svyravimų skaičius</td></tr>
+  <tr><td>Dažnio f</td><td>[[ f = n / t ]] arba [[ f = 1 / T ]]</td><td>vienetas – Hz (1/s)</td></tr>
+  <tr><td>Svyravimų skaičiaus n</td><td>[[ n = f * t ]] arba [[ n = t / T ]]</td><td>n – be vieneto</td></tr>
+  <tr><td>Siūlo ilgio l</td><td>[[ l = T^2 * g / 4 pi^2 ]]</td><td>g = 10 m/s² arba 9,8 m/s²</td></tr>
+</table>
+
+<h3>1 uždavinys</h3>
+<div class="card">
+<p>Per 15 s kūnas atlieka 3 svyravimus. Rask: a) periodą; b) dažnį; c) kiek laiko užtruks 20 svyravimų.</p>
+${rd(['T','f','t_2'],['t = 15 s','n = 3','n_2 = 20'])}
+<ol class="steps">
+  <li>[[ T = t / n = 15 / 3 = 5 s ]]</li>
+  <li>[[ f = n / t = 3 / 15 = 0,2 Hz ]]</li>
+  <li>[[ t_2 = T * n_2 = 5 * 20 = 100 s = 1 min 40 s ]]</li>
+</ol>
+<p class="rd-ans"><b>Ats.:</b> T = 5 s, f = 0,2 Hz, t₂ = 100 s (1 min 40 s).</p>
+</div>
+
+<h3>2 uždavinys</h3>
+<div class="card">
+<p>Matematinės svyruoklės siūlo ilgis 24,8 m, g = 9,8 m/s². Rask periodą.</p>
+${rd(['T'],['l = 24,8 m','g = 9,8 m/s²'])}
+<ol class="steps">
+  <li>[[ T = 2 pi sqrt(l / g) = 2 * 3,14 * sqrt(24,8 / 9,8) ]]</li>
+  <li>[[ 24,8 / 9,8 ~= 2,53 ]], todėl [[ T = 6,28 * sqrt(2,53) = 6,28 * 1,59 ]]</li>
+  <li>[[ T ~= 10 s ]]</li>
+</ol>
+<p class="rd-ans"><b>Ats.:</b> T ≈ 10 s.</p>
+</div>
+
+<h3>3 uždavinys: periodas ir dažnis iš chronometro</h3>
+<div class="card">
+<p>Per 15 s įvyko 12 svyravimų. Rask periodą ir dažnį.</p>
+${rd(['T','f'],['t = 15 s','n = 12'])}
+<ol class="steps">
+  <li>[[ T = t / n = 15 / 12 = 1,25 s ]]</li>
+  <li>[[ f = n / t = 12 / 15 = 0,8 Hz ]] (arba [[ f = 1 / T = 1 / 1,25 = 0,8 Hz ]])</li>
+</ol>
+<p class="rd-ans"><b>Ats.:</b> T = 1,25 s, f = 0,8 Hz.</p>
+</div>
+
+<h3>Pasitikrink</h3>
+<details class="reveal"><summary>Stygos svyravimo dažnis 0,44 kHz. Kiek kartų per 5 s ji susvyruoja?</summary><div><p>0,44 kHz = 440 Hz – tiek svyravimų per 1 s. Per 5 s: [[ n = f * t = 440 * 5 = 2200 ]] kartų.</p></div></details>
+<details class="reveal"><summary>Matematinė svyruoklė per 18 s susvyruoja 10 kartų. Koks jos siūlo ilgis? (g = 10 m/s²)</summary><div><p>[[ T = 18 / 10 = 1,8 s ]]. Tada [[ l = T^2 * g / 4 pi^2 ]]. Įstatome: 1,8² · 10 / (4 · 3,14²) = 32,4 / 39,4 ≈ <b>0,82 m</b>. Su g = 9,8 m/s² išeitų apie 0,80 m – abu atsakymai artimi.</p></div></details>
+<details class="reveal"><summary>140 g masės svyruoklę veikiančių jėgų atstojamoji lygi 2,8 N. Kokį pagreitį ji suteikia svyruoklei?</summary><div><p>m = 140 g = 0,14 kg. Pagal antrąjį Niutono dėsnį [[ a = F / m = 2,8 / 0,14 = 20 m/s^2 ]].</p></div></details>
+`
+},
+
+/* ---------- 7. SANTRAUKA ---------- */
+{
+id:'santrauka-svy',
+title:'Trumpa temos santrauka',
+html:`
+<div class="callout success"><span class="ico">🧭</span><div><span class="co-title">Svarbiausios mintys</span><p>Mechaninis svyravimas – periodiškai pasikartojantis judėjimas apie pusiausvyros padėtį. Kad jis vyktų, kūną išvedus iš pusiausvyros padėties jį turi veikti jėga, grąžinanti atgal į ją. Svyravimą apibūdina amplitudė x_m (m), periodas T (s) ir dažnis f (Hz). Matematinės svyruoklės periodas T = 2π√(l/g). Svyruojant energija keičiasi: kraštinėse padėtyse didžiausia potencinė, pusiausvyros padėtyje – kinetinė. Laisvieji svyravimai dėl trinties slopinami, priverstinius sukelia išorinės periodinės jėgos, o sutapus dažniams kyla rezonansas.</p></div></div>
+
+<table class="data-table">
+  <tr><th>Dydis</th><th>Žymėjimas</th><th>Formulė</th><th>Vienetas</th></tr>
+  <tr><td>Svyravimo amplitudė</td><td>x_m</td><td>didžiausias nuokrypis nuo pusiausvyros padėties</td><td>m</td></tr>
+  <tr><td>Svyravimo periodas</td><td>T</td><td>[[ T = t / n ]] ([[ T = 1 / f ]])</td><td>s</td></tr>
+  <tr><td>Svyravimo dažnis</td><td>f</td><td>[[ f = n / t ]] ([[ f = 1 / T ]])</td><td>Hz = 1/s</td></tr>
+  <tr><td>Matematinės svyruoklės periodas</td><td>T</td><td>[[ T = 2 pi sqrt(l / g) ]]</td><td>s</td></tr>
+</table>
+
+<div class="grid-3">
+  <div class="mini-card"><h4>Energija</h4><p>Kraštinėje padėtyje: E_k = 0, E_p didžiausia. Pusiausvyroje: E_p = 0, E_k didžiausia. Be trinties [[ E_k + E_p ]] nekinta.</p></div>
+  <div class="mini-card"><h4>Svyravimų rūšys</h4><p>Laisvieji – veikia tik vidinės jėgos; slopinamieji – amplitudė mažėja; priverstiniai – sukelia išorinės periodinės jėgos.</p></div>
+  <div class="mini-card"><h4>Rezonansas</h4><p>Kai išorinės jėgos dažnis sutampa su savuoju dažniu, amplitudė staigiai padidėja. Naudingas – instrumentai, sūpynės; pavojingas – tiltai, pastatai.</p></div>
+</div>
+
+<h3>Pasiruošimo kontroliniam sąrašas</h3>
+<ul>
+  <li>Moku paaiškinti, kas yra mechaninis svyravimas, ir išvardinti pavyzdžių.</li>
+  <li>Žinau pagrindinę sąlygą: grąžinanti jėga.</li>
+  <li>Moku apibrėžti ir apskaičiuoti amplitudę, periodą, dažnį (T = t/n, f = n/t, f = 1/T).</li>
+  <li>Moku skaityti svyravimo grafiką: rasti A, T, f, greičio didžiausius ir mažiausius taškus.</li>
+  <li>Moku taikyti matematinės svyruoklės formulę T = 2π√(l/g) ir iš jos rasti l.</li>
+  <li>Žinau, kur didžiausia kinetinė ir potencinė energija; pilnutinė energija nekinta.</li>
+  <li>Skiriu laisvuosius, slopinamuosius ir priverstinius svyravimus, paaiškinu rezonansą ir jo pasekmes.</li>
+</ul>
+`
+}
+          ],
+          test:{
+            total:16,
+            mix:{single:5,multi:2,truefalse:2,formula:2,numeric:3,parts:2},
+            bank:[
+/* ============ PASIRINKIMO (VIENAS TEISINGAS) ============ */
+{
+type:'single',
+topic:'kas-yra-svyravimas',
+text:'Ką vadiname mechaniniu svyravimu?',
+options:[
+ 'Judėjimą viena kryptimi, kurio greitis visą laiką didėja.',
+ 'Laikui bėgant periodiškai pasikartojantį judėjimą ta pačia trajektorija į priešingas puses pusiausvyros padėties atžvilgiu.',
+ 'Kūno sukimąsi aplink savo ašį.',
+ 'Kūno judėjimą iš vienos vietos į kitą ir sustojimą.'
+],
+correct:1,
+explanation:'Svyravimas – tai periodiškai pasikartojantis judėjimas pirmyn ir atgal apie pusiausvyros padėtį.'
+},
+{
+type:'single',
+topic:'kas-yra-svyravimas',
+text:'Kuri sąlyga būtina, kad kūnas svyruotų?',
+options:[
+ 'Kūną turi veikti nuolatinė jėga, nukreipta judėjimo kryptimi.',
+ 'Išvedus kūną iš pusiausvyros padėties jį turi veikti jėga, grąžinanti kūną atgal į pusiausvyros padėtį.',
+ 'Kūnas turi būti labai sunkus.',
+ 'Kūnas turi judėti tik viena kryptimi.'
+],
+correct:1,
+explanation:'Be grąžinančios jėgos kūnas, išvestas iš pusiausvyros padėties, tiesiog liktų naujoje padėtyje ir nesvyruotų.'
+},
+{
+type:'single',
+topic:'kas-yra-svyravimas',
+text:'Kuris iš pateiktų pavyzdžių NĖRA mechaninis svyravimas?',
+options:['laikrodžio švytuoklė','gitaros styga','vėjo linguojama medžio šaka','nuo kalno žemyn riedantis akmuo'],
+correct:3,
+explanation:'Akmuo rieda žemyn viena kryptimi ir negrįžta – jo judėjimas periodiškai nesikartoja.'
+},
+{
+type:'single',
+topic:'kas-yra-svyravimas',
+text:'Kuris iš išvardintų reiškinių yra mechaninių svyravimų pavyzdys?',
+options:['nuo stalo nukritęs puodelis','svyruojanti gitaros styga','tiesiai riedantis dviratis','krintantis lapas'],
+correct:1,
+explanation:'Styga periodiškai juda pirmyn ir atgal apie pusiausvyros padėtį – tai mechaninis svyravimas.'
+},
+{
+type:'single',
+topic:'amplitude-periodas-daznis',
+text:'Kas vadinama svyravimo amplitude?',
+options:[
+ 'Laikas, per kurį įvyksta vienas svyravimas.',
+ 'Didžiausias kūno nuokrypis nuo pusiausvyros padėties.',
+ 'Svyravimų skaičius per 1 sekundę.',
+ 'Atstumas, kurį kūnas nueina per vieną periodą.'
+],
+correct:1,
+explanation:'Amplitudė x_m – didžiausias nuokrypis nuo pusiausvyros padėties, matuojamas metrais.'
+},
+{
+type:'single',
+topic:'amplitude-periodas-daznis',
+text:'Kas yra svyravimo periodas?',
+options:[
+ 'Svyravimų skaičius per 1 sekundę.',
+ 'Didžiausias kūno nuokrypis nuo pusiausvyros padėties.',
+ 'Laiko tarpas, per kurį įvyksta vienas svyravimas.',
+ 'Laikas, per kurį kūnas nueina 1 metrą.'
+],
+correct:2,
+explanation:'Periodas T = t/n, jo vienetas – sekundė (s).'
+},
+{
+type:'single',
+topic:'amplitude-periodas-daznis',
+text:'Kas vadinama svyravimo dažniu?',
+options:[
+ 'Svyravimų skaičius per 1 sekundę.',
+ 'Laikas, per kurį įvyksta vienas svyravimas.',
+ 'Didžiausias nuokrypis nuo pusiausvyros padėties.',
+ 'Kelias, kurį kūnas nueina per vieną periodą.'
+],
+correct:0,
+explanation:'Dažnis f = n/t rodo, kiek svyravimų įvyksta per 1 s. Jo vienetas – hercas (Hz).'
+},
+{
+type:'single',
+topic:'amplitude-periodas-daznis',
+text:'Per vieną svyravimo periodą kūnas nueina kelią, lygų:',
+options:['amplitudei A','2A','4A','8A'],
+correct:2,
+explanation:'Per vieną periodą kūnas nueina: 0 → +A → 0 → −A → 0, t. y. 4A.'
+},
+{
+type:'single',
+topic:'amplitude-periodas-daznis',
+text:'Per kokį laiko tarpą svyruojantis kūnas nueina kelią, lygų svyravimo amplitudei A?',
+options:['T','T / 2','T / 4','4T'],
+correct:2,
+explanation:'Nuo pusiausvyros padėties iki didžiausio nuokrypio kūnas nueina kelią A per ketvirtį periodo, t. y. per T/4.'
+},
+{
+type:'single',
+topic:'matematine-svyruokle',
+text:'Kuris teiginys apie matematinę svyruoklę TEISINGAS?',
+options:[
+ 'Tai mažas rutuliukas, pakabintas ant ilgo, lengvo ir netampraus siūlo, svyruojantis nedideliu (apie 15°) kampu.',
+ 'Tai labai sunkus rutulys ant trumpo tamprumo siūlo.',
+ 'Tai rutulys, svyruojantis 90° kampu.',
+ 'Tai spyruoklė, ant kurios pakabintas krovinys.'
+],
+correct:0,
+explanation:'Matematinė svyruoklė – mažas kūnas ant ilgo netampraus siūlo, kurio matmenų galima nepaisyti. Ji svyruoja nedideliu kampu – apie 15°.'
+},
+{
+type:'single',
+topic:'matematine-svyruokle',
+text:'Nuo ko priklauso matematinės svyruoklės svyravimo periodas?',
+options:['nuo rutuliuko masės ir siūlo ilgio','nuo siūlo ilgio ir laisvojo kritimo pagreičio','nuo rutuliuko masės ir amplitudės','tik nuo svyravimo amplitudės'],
+correct:1,
+explanation:'Formulėje T = 2π√(l/g) yra tik siūlo ilgis l ir g – nei masės, nei amplitudės čia nėra.'
+},
+{
+type:'single',
+topic:'energija-svyruojant',
+figure:'svyBobPoints',
+text:'Paveiksle pavaizduotos svyruojančio rutuliuko padėtys 1–5. Kuriame taške rutuliuko kinetinė energija didžiausia?',
+options:['1 taške','2 taške','3 taške','5 taške'],
+correct:2,
+explanation:'3 taškas – pusiausvyros padėtis. Ją rutuliukas praeina didžiausiu greičiu, todėl ten jo kinetinė energija didžiausia.'
+},
+{
+type:'single',
+topic:'energija-svyruojant',
+figure:'svyBobPoints',
+text:'Paveiksle pavaizduotos svyruojančio rutuliuko padėtys 1–5. Kuriuose taškuose rutuliuko potencinė energija didžiausia?',
+options:['3 taške','2 ir 4 taškuose','1 ir 5 taškuose','4 taške'],
+correct:2,
+explanation:'1 ir 5 – kraštinės padėtys: rutuliukas labiausiai nutolęs nuo pusiausvyros padėties, todėl jo potencinė energija ten didžiausia.'
+},
+{
+type:'single',
+topic:'energija-svyruojant',
+figure:'svyBobPoints',
+text:'Paveiksle pavaizduotos svyruojančio rutuliuko padėtys 1–5. Kuriame taške rutuliuko greitis didžiausias?',
+options:['1 ir 5 taškuose','2 ir 4 taškuose','3 taške','visuose taškuose vienodas'],
+correct:2,
+explanation:'Didžiausias greitis būna pusiausvyros padėtyje – 3 taške.'
+},
+{
+type:'single',
+topic:'energija-svyruojant',
+figure:'svyBobPoints',
+text:'Paveiksle pavaizduotos svyruojančio rutuliuko padėtys 1–5. Kuriuose taškuose rutuliuko greitis mažiausias?',
+options:['3 taške','1 ir 5 taškuose','2 ir 4 taškuose','visuose taškuose vienodas'],
+correct:1,
+explanation:'Kraštinėse padėtyse (1 ir 5) rutuliukas akimirksniui sustoja – ten jo greitis lygus nuliui.'
+},
+{
+type:'single',
+topic:'energija-svyruojant',
+figure:'svyBobPoints',
+text:'Kaip vadinamas 3 taškas, kuriame rutuliukas būna svyruodamas?',
+options:['Kraštinė padėtis','Pusiausvyros padėtis','Didžiausias nuokrypis','Svyravimo periodas'],
+correct:1,
+explanation:'3 taškas – pusiausvyros padėtis: joje rutuliukas praeina didžiausiu greičiu.'
+},
+{
+type:'single',
+topic:'energija-svyruojant',
+figure:'svyBobPoints',
+text:'Kuriuose taškuose svyruojančio rutuliuko pilnutinė mechaninė energija yra didžiausia?',
+options:['1 ir 5 taškuose','3 taške','visuose taškuose ji vienoda','2 ir 4 taškuose'],
+correct:2,
+explanation:'Jei trinties nepaisome, pilnutinė energija E_k + E_p visą laiką yra vienoda – tik jos rūšys keičiasi vietomis.'
+},
+{
+type:'single',
+topic:'energija-svyruojant',
+text:'Ant siūlo pakabinto svyruojančio rutuliuko didžiausia potencinė energija 2 J, o didžiausia kinetinė energija – taip pat 2 J. Kaip svyruojant kinta pilnutinė energija?',
+options:['Kinta nuo 0 iki 4 J.','Kinta nuo 0 iki 2 J.','Nekinta ir yra 2 J.','Nekinta ir yra 4 J.'],
+correct:2,
+explanation:'Kraštinėje padėtyje E_p = 2 J, E_k = 0, pusiausvyros padėtyje E_p = 0, E_k = 2 J. Visur E_k + E_p = 2 J, todėl pilnutinė energija nekinta ir lygi 2 J.'
+},
+{
+type:'single',
+topic:'laisvieji-ir-priverstiniai',
+text:'Kas yra mechaninis rezonansas?',
+options:[
+ 'Svyravimų išnykimas dėl trinties.',
+ 'Reiškinys, kai priverstinių svyravimų amplitudė staigiai padidėja, kai išorinės jėgos dažnis sutampa su sistemos savuoju svyravimų dažniu.',
+ 'Laisvųjų svyravimų periodas.',
+ 'Rutuliuko nuokrypis nuo pusiausvyros padėties.'
+],
+correct:1,
+explanation:'Rezonansas – staigus amplitudės padidėjimas, kai dažniai sutampa.'
+},
+{
+type:'single',
+topic:'laisvieji-ir-priverstiniai',
+text:'Kuris rezonanso pavyzdys yra NAUDINGAS (teigiamas)?',
+options:[
+ 'Tiltas, kurio svyravimai stiprėja ir jis gali sugriūti.',
+ 'Pastato svyravimų sustiprėjimas per žemės drebėjimą.',
+ 'Rezonansas, sustiprinantis gitaros stygos garsą.',
+ 'Automobilio dalių vibracija, dėl kurios jos genda.'
+],
+correct:2,
+explanation:'Muzikos instrumentuose rezonansas sustiprina garsą – tai naudingas rezonansas.'
+},
+{
+type:'single',
+topic:'laisvieji-ir-priverstiniai',
+text:'Kaip vadinami svyravimai, kuriuos sukelia išorinės periodinės jėgos?',
+options:['laisvieji','slopinamieji','priverstiniai','rezonansiniai'],
+correct:2,
+explanation:'Priverstinius svyravimus sukelia išorinė periodinė jėga; pvz., kas kartą stumiamos sūpynės.'
+},
+{
+type:'single',
+topic:'laisvieji-ir-priverstiniai',
+text:'Kaip vadinami svyravimai, kurių amplitudė laikui bėgant mažėja?',
+options:['Laisvieji','Priverstiniai','Slopinamieji','Rezonansiniai'],
+correct:2,
+explanation:'Dėl trinties ir pasipriešinimo laisvųjų svyravimų amplitudė mažėja – tokie svyravimai vadinami slopinamaisiais.'
+},
+{
+type:'single',
+topic:'amplitude-periodas-daznis',
+figure:'svyGraphRead',
+text:'Iš svyravimo grafiko raskite amplitudę.',
+options:['1 m','2 m','4 m','0,25 m'],
+correct:0,
+explanation:'Amplitudė – didžiausias nuokrypis nuo ašies: banga pakyla iki 1 m. Taigi A = 1 m.'
+},
+{
+type:'single',
+topic:'amplitude-periodas-daznis',
+figure:'svyGraphRead',
+text:'Iš svyravimo grafiko raskite periodą.',
+options:['4 s','1 s','2 s','8 s'],
+correct:0,
+explanation:'Nuo vienos viršūnės (t = 1 s) iki kitos (t = 5 s) praeina 4 s. Taigi T = 4 s.'
+},
+{
+type:'single',
+topic:'amplitude-periodas-daznis',
+figure:'svyGraphRead',
+text:'Iš svyravimo grafiko raskite dažnį.',
+options:['4 Hz','1 Hz','0,25 Hz','0,5 Hz'],
+correct:2,
+explanation:'T = 4 s, todėl f = 1/T = 1/4 = 0,25 Hz.'
+},
+{
+type:'single',
+topic:'amplitude-periodas-daznis',
+figure:'svyGraphRead',
+text:'Iš svyravimo grafiko nustatykite, kuriais laiko momentais kūno greitis mažiausias.',
+options:['t = 1, 3, 5, 7 s','t = 0, 2, 4, 6, 8 s','t = 2, 4, 6 s','t = 1, 5 s'],
+correct:0,
+explanation:'Greitis mažiausias (lygus nuliui) kraštinėse padėtyse – ten, kur nuokrypis didžiausias: t = 1, 3, 5, 7 s.'
+},
+{
+type:'single',
+topic:'amplitude-periodas-daznis',
+figure:'svyGraphRead',
+text:'Iš svyravimo grafiko nustatykite, kuriuo laiko momentu kūno greitis didžiausias.',
+options:['t = 1 s','t = 2 s','t = 3 s','t = 5 s'],
+correct:1,
+explanation:'Didžiausias greitis būna pusiausvyros padėtyje (x = 0), kai kūnas eina per ašį: t = 2 s.'
+},
+{
+type:'single',
+topic:'amplitude-periodas-daznis',
+figure:'svyGraphRead',
+text:'Kokį kelią nueina svyruojantis kūnas per 7 s? (Grafike A = 1 m, T = 4 s.)',
+options:['1 m','4 m','7 m','14 m'],
+correct:2,
+explanation:'Per vieną periodą kūnas nueina 4A = 4 m. 7 s = 1,75 periodo, todėl kelias 1,75 · 4 = 7 m.'
+
+/* ============ KELI TEISINGI ATSAKYMAI ============ */
+},
+{
+type:'multi',
+pick:2,
+topic:'kas-yra-svyravimas',
+text:'Pažymėkite 2 TEISINGUS teiginius apie svyravimus.',
+options:[
+ 'Svyravimas – periodiškai pasikartojantis judėjimas pirmyn ir atgal apie pusiausvyros padėtį.',
+ 'Kūnas gali svyruoti ir be grąžinančios jėgos.',
+ 'Būdingas svyravimo požymis – periodiškumas.',
+ 'Svyravimui vykti kūno iš pusiausvyros padėties išvesti nereikia.'
+],
+correct:[0,2],
+explanation:'Svyravimas – periodiškas judėjimas pirmyn ir atgal. Be grąžinančios jėgos jis nevyktų, o pradžiai kūną reikia išvesti iš pusiausvyros padėties.'
+},
+{
+type:'multi',
+pick:2,
+topic:'amplitude-periodas-daznis',
+text:'Pažymėkite 2 TEISINGUS teiginius apie svyravimo dydžius.',
+options:[
+ 'Amplitudė matuojama metrais.',
+ 'Dažnis matuojamas sekundėmis.',
+ 'Periodas – laikas, per kurį įvyksta vienas svyravimas.',
+ '1 Hz – tai vienas svyravimas per minutę.'
+],
+correct:[0,2],
+explanation:'Amplitudė – metrais, periodas – sekundėmis, dažnis – hercais: 1 Hz = 1 svyravimas per 1 sekundę.'
+},
+{
+type:'multi',
+pick:2,
+topic:'matematine-svyruokle',
+text:'Pažymėkite 2 dydžius, nuo kurių priklauso matematinės svyruoklės svyravimo periodas.',
+options:['siūlo ilgis l','rutuliuko masė m','laisvojo kritimo pagreitis g','svyravimo amplitudė A'],
+correct:[0,2],
+explanation:'Formulėje T = 2π√(l/g) yra tik l ir g, todėl nei masė, nei amplitudė periodui įtakos nedaro (kai kampas nedidelis).'
+},
+{
+type:'multi',
+pick:2,
+topic:'energija-svyruojant',
+text:'Pažymėkite 2 TEISINGUS teiginius apie energiją svyruojant.',
+options:[
+ 'Kraštinėje padėtyje kinetinė energija lygi nuliui.',
+ 'Pusiausvyros padėtyje potencinė energija didžiausia.',
+ 'Pusiausvyros padėtyje kinetinė energija didžiausia.',
+ 'Pilnutinė energija svyruojant nuolat mažėja, net jei trinties nėra.'
+],
+correct:[0,2],
+explanation:'Kraštinėje padėtyje kūnas sustoja (E_k = 0), pusiausvyros padėtyje jis greičiausias (E_k didžiausia), o be trinties pilnutinė energija nekinta.'
+},
+{
+type:'multi',
+pick:2,
+topic:'laisvieji-ir-priverstiniai',
+text:'Pažymėkite 2 TEISINGUS teiginius apie svyravimų rūšis ir rezonansą.',
+options:[
+ 'Laisvieji svyravimai vyksta veikiant tik vidinėms jėgoms.',
+ 'Priverstinius svyravimus sukelia išorinės periodinės jėgos.',
+ 'Slopinamųjų svyravimų amplitudė laikui bėgant didėja.',
+ 'Rezonansas atsitinka tik tada, kai dažniai nesutampa.'
+],
+correct:[0,1],
+explanation:'Slopinamųjų svyravimų amplitudė mažėja, o rezonansas kyla būtent tada, kai išorinės jėgos dažnis sutampa su savuoju dažniu.'
+},
+
+/* ============ TAIP / NE ============ */
+{
+type:'truefalse',
+topic:'kas-yra-svyravimas',
+text:'Įvertinkite teiginius apie mechaninius svyravimus: TAIP arba NE.',
+statements:[
+ {text:'Laikrodis, gitaros styga ir medžio šaka yra mechaninių svyravimų pavyzdžiai.',answer:true,note:'Visi jie periodiškai juda pirmyn ir atgal apie pusiausvyros padėtį.'},
+ {text:'Svyravimams vykti jokia jėga nėra reikalinga.',answer:false,note:'Išvedus kūną iš pusiausvyros padėties jį turi veikti jėga, grąžinanti jį atgal į ją.'},
+ {text:'Būdingas svyravimo požymis yra periodiškumas.',answer:true,note:'Judėjimas dėsningai kartojasi po to paties laiko tarpo.'},
+ {text:'Svyravimo periodas matuojamas hercais.',answer:false,note:'Periodas matuojamas sekundėmis (s), o hercais – dažnis.'}
+],
+explanation:'Svyravimas – periodiškas judėjimas, kuriam reikia grąžinančios jėgos.'
+},
+{
+type:'truefalse',
+topic:'amplitude-periodas-daznis',
+text:'Įvertinkite teiginius apie svyravimo dydžius: TAIP arba NE.',
+statements:[
+ {text:'Svyravimo amplitudė matuojama metrais.',answer:true,note:'[x_m] = 1 m.'},
+ {text:'Svyravimo dažnis yra atvirkštinis dydis periodui.',answer:true,note:'f = 1/T (ir T = 1/f).'},
+ {text:'Vienas hercas – tai vienas svyravimas per minutę.',answer:false,note:'1 Hz – vienas svyravimas per 1 sekundę.'},
+ {text:'Kuo ilgesnis periodas, tuo didesnis dažnis.',answer:false,note:'Atvirkščiai: kuo ilgesnis periodas, tuo mažesnis dažnis.'}
+],
+explanation:'f = 1/T: periodas ir dažnis yra atvirkščiai proporcingi.'
+},
+{
+type:'truefalse',
+topic:'matematine-svyruokle',
+text:'Įvertinkite teiginius apie matematinę svyruoklę: TAIP arba NE.',
+statements:[
+ {text:'Matematinė svyruoklė svyruoja nedideliu kampu – apie 15°.',answer:true,note:'Prie didelių kampų formulė T = 2π√(l/g) nebegalioja.'},
+ {text:'Kuo ilgesnis siūlas, tuo ilgesnis svyravimo periodas.',answer:true,note:'T = 2π√(l/g): l didėja – T didėja.'},
+ {text:'Rutuliuko masė daro įtaką matematinės svyruoklės periodui.',answer:false,note:'Formulėje T = 2π√(l/g) masės nėra.'},
+ {text:'Siūlo ilgį į formulę galima įrašyti centimetrais.',answer:false,note:'l turi būti metrais, pvz., 25 cm = 0,25 m.'}
+],
+explanation:'Periodas priklauso tik nuo siūlo ilgio l ir g.'
+},
+{
+type:'truefalse',
+topic:'energija-svyruojant',
+text:'Įvertinkite teiginius apie energiją svyruojant: TAIP arba NE.',
+statements:[
+ {text:'Kraštinėje padėtyje rutuliukas akimirksniui sustoja, todėl jo kinetinė energija lygi nuliui.',answer:true,note:'Greitis ten lygus nuliui, o potencinė energija – didžiausia.'},
+ {text:'Pusiausvyros padėtyje potencinė energija lygi nuliui, o kinetinė – didžiausia.',answer:true,note:'Pusiausvyroje kūnas greičiausias.'},
+ {text:'Pilnutinė energija kraštinėje padėtyje yra didesnė negu pusiausvyros padėtyje.',answer:false,note:'Be trinties pilnutinė energija visur vienoda.'},
+ {text:'Svyruojant kinetinė energija virsta potencine ir atvirkščiai.',answer:true,note:'Kraštinėje padėtyje – daugiausia E_p, pusiausvyroje – daugiausia E_k.'}
+],
+explanation:'E_k + E_p = const: energija tik keičia rūšį.'
+},
+{
+type:'truefalse',
+topic:'laisvieji-ir-priverstiniai',
+text:'Įvertinkite teiginius apie svyravimų rūšis ir rezonansą: TAIP arba NE.',
+statements:[
+ {text:'Priverstiniai svyravimai vyksta be išorinių jėgų.',answer:false,note:'Juos sukelia išorinės periodinės jėgos.'},
+ {text:'Rezonansas – staigus priverstinių svyravimų amplitudės padidėjimas, kai dažniai sutampa.',answer:true,note:'Išorinės jėgos dažnis sutampa su sistemos savuoju dažniu.'},
+ {text:'Rezonansas gali sugriauti tiltą ar pastatą.',answer:true,note:'Per žemės drebėjimus rezonansas sustiprina pastatų svyravimus.'},
+ {text:'Laisvųjų svyravimų amplitudė dėl trinties mažėja.',answer:true,note:'Tokie svyravimai vadinami slopinamaisiais.'}
+],
+explanation:'Laisvieji svyravimai slopinami, priverstinius kelia išorinės jėgos, o sutapus dažniams kyla rezonansas.'
+},
+
+/* ============ FORMULĖS ============ */
+{
+type:'formula',
+topic:'amplitude-periodas-daznis',
+text:'Pasirink svyravimo periodo formulę.',
+options:['[[ T = t / n ]]','[[ T = n / t ]]','[[ T = t * n ]]','[[ T = n * t ]]'],
+correct:0,
+explanation:'Periodas T = t/n: visą laiką dalijame iš svyravimų skaičiaus.'
+},
+{
+type:'formula',
+topic:'amplitude-periodas-daznis',
+text:'Pasirink svyravimo dažnio formulę.',
+options:['[[ f = n / t ]]','[[ f = t / n ]]','[[ f = n * t ]]','[[ f = t / n^2 ]]'],
+correct:0,
+explanation:'Dažnis f = n/t: svyravimų skaičių dalijame iš laiko. Vienetas – Hz.'
+},
+{
+type:'formula',
+topic:'amplitude-periodas-daznis',
+text:'Pasirink svyravimo dažnio ir periodo sąryšio formulę.',
+options:['[[ f = 1 / T ]]','[[ f = T ]]','[[ f = T^2 ]]','[[ f = 2 pi T ]]'],
+correct:0,
+explanation:'Dažnis yra atvirkštinis dydis periodui: f = 1/T, todėl ir T = 1/f.'
+},
+{
+type:'formula',
+topic:'matematine-svyruokle',
+text:'Pasirink matematinės svyruoklės periodo formulę.',
+options:['[[ T = 2 pi sqrt(l / g) ]]','[[ T = 2 pi sqrt(g / l) ]]','[[ T = pi sqrt(l / g) ]]','[[ T = 2 pi * l / g ]]'],
+correct:0,
+explanation:'Tomsono formulė: T = 2π√(l/g). Po šaknimi – siūlo ilgis virš g.'
+},
+{
+type:'formula',
+topic:'matematine-svyruokle',
+text:'Kuri formulė išreiškia matematinės svyruoklės siūlo ilgį l?',
+options:['[[ l = T^2 * g / 4 pi^2 ]]','[[ l = 4 pi^2 * g / T^2 ]]','[[ l = T^2 / (4 pi^2 * g) ]]','[[ l = 2 pi sqrt(T / g) ]]'],
+correct:0,
+explanation:'Iš T = 2π√(l/g) kvadravus gauname T² = 4π²l/g, o iš čia l = T²g/(4π²).'
+},
+{
+type:'formula',
+topic:'matematine-svyruokle',
+text:'Kuria formule galima rasti laisvojo kritimo pagreitį g iš svyruoklės duomenų?',
+options:['[[ g = 4 pi^2 * l / T^2 ]]','[[ g = T^2 * l / 4 pi^2 ]]','[[ g = 4 pi^2 / (l * T^2) ]]','[[ g = 2 pi sqrt(l / T) ]]'],
+correct:0,
+explanation:'T² = 4π²l/g, todėl g = 4π²l/T².'
+},
+
+/* ============ SKAIČIAVIMAI ============ */
+{
+type:'numeric',
+topic:'amplitude-periodas-daznis',
+text:'Per 15 s kūnas atlieka 3 svyravimus. Koks jo svyravimo periodas (s)?',
+unit:'s',
+answer:5,
+tolerance:0.03,
+steps:[
+ 'T = t / n.',
+ 'T = 15 / 3 = 5 s.'
+],
+explanation:'Periodas – tai vieno svyravimo trukmė: 15 s padalinti iš 3.'
+},
+{
+type:'numeric',
+topic:'amplitude-periodas-daznis',
+text:'Per 15 s kūnas atlieka 3 svyravimus. Koks jo svyravimo dažnis (Hz)?',
+unit:'Hz',
+answer:0.2,
+tolerance:0.03,
+steps:[
+ 'f = n / t (arba f = 1/T = 1/5).',
+ 'f = 3 / 15 = 0,2 Hz.'
+],
+explanation:'0,2 Hz reiškia, kad per 1 s įvyksta 0,2 svyravimo (per 5 s – vienas).'
+},
+{
+type:'numeric',
+topic:'amplitude-periodas-daznis',
+text:'Per 5 s kūnas atlieka 20 svyravimų. Koks jo periodas (s)?',
+unit:'s',
+answer:0.25,
+tolerance:0.03,
+steps:[
+ 'T = t / n.',
+ 'T = 5 / 20 = 0,25 s.'
+],
+explanation:'Dažnis būtų f = 20/5 = 4 Hz, o T = 1/f = 0,25 s.'
+},
+{
+type:'numeric',
+topic:'amplitude-periodas-daznis',
+text:'Stygos svyravimo dažnis 0,44 kHz. Kiek kartų per 5 s ji susvyruoja?',
+unit:'kartų',
+answer:2200,
+tolerance:0.02,
+steps:[
+ '0,44 kHz = 440 Hz – tiek svyravimų per 1 s.',
+ 'n = f · t = 440 · 5 = 2200.'
+],
+explanation:'kHz reikia perskaičiuoti į Hz: 1 kHz = 1000 Hz.'
+},
+{
+type:'numeric',
+topic:'matematine-svyruokle',
+text:'Matematinės svyruoklės siūlo ilgis 25 cm. Koks jos svyravimo periodas (s)? (g = 10 m/s², π = 3,14)',
+unit:'s',
+answer:1,
+tolerance:0.05,
+steps:[
+ 'l = 25 cm = 0,25 m.',
+ 'T = 2π√(l/g) = 2 · 3,14 · √(0,25/10) = 6,28 · √0,025.',
+ 'T = 6,28 · 0,158 ≈ 0,99 s ≈ 1 s.'
+],
+explanation:'Pirmiausia centimetrus pakeisk į metrus – kitaip atsakymas išeitų 10 kartų per didelis.'
+},
+{
+type:'numeric',
+topic:'matematine-svyruokle',
+text:'Matematinė svyruoklė per 18 s susvyruoja 10 kartų. Koks jos siūlo ilgis (m)? (g = 10 m/s²)',
+unit:'m',
+answer:0.82,
+tolerance:0.05,
+steps:[
+ 'T = t / n = 18 / 10 = 1,8 s.',
+ 'Iš T = 2π√(l/g): l = T²g/(4π²).',
+ 'l = 1,8² · 10 / (4 · 3,14²) = 32,4 / 39,44 ≈ 0,82 m.'
+],
+explanation:'Čia reikia dviejų žingsnių: pirma rasti periodą, paskui iš periodo – siūlo ilgį. Su g = 9,8 m/s² atsakymas būtų 0,80 m – irgi teisingas.'
+},
+{
+type:'numeric',
+topic:'matematine-svyruokle',
+text:'Matematinės svyruoklės siūlo ilgis 24,8 m, g = 9,8 m/s². Koks jos svyravimo periodas (s)?',
+unit:'s',
+answer:10,
+tolerance:0.05,
+steps:[
+ 'l/g = 24,8/9,8 ≈ 2,53.',
+ '√2,53 ≈ 1,59.',
+ 'T = 2π · 1,59 = 6,28 · 1,59 ≈ 10 s.'
+],
+explanation:'Didžiausias siūlas svyruoja maždaug 10 s – viena svyravimo trukmė.'
+},
+{
+type:'numeric',
+topic:'matematine-svyruokle',
+text:'Matematinės svyruoklės siūlo ilgis 1 m, g = 9,8 m/s². Koks jos svyravimo periodas (s)? (π = 3,14)',
+unit:'s',
+answer:2,
+tolerance:0.05,
+steps:[
+ 'T = 2π√(l/g) = 2 · 3,14 · √(1/9,8).',
+ '√0,102 ≈ 0,319.',
+ 'T = 6,28 · 0,319 ≈ 2 s.'
+],
+explanation:'1 metro ilgio siūlo svyruoklė svyruoja apie 2 s – tai vadinama sekundine svyruokle.'
+},
+{
+type:'numeric',
+topic:'matematine-svyruokle',
+text:'140 g masės svyruoklę veikiančių jėgų atstojamoji lygi 2,8 N. Kokį pagreitį ši jėga suteikia svyruoklei (m/s²)?',
+unit:'m/s²',
+answer:20,
+tolerance:0.03,
+steps:[
+ 'm = 140 g = 0,14 kg.',
+ 'F = m · a → a = F / m.',
+ 'a = 2,8 / 0,14 = 20 m/s².'
+],
+explanation:'Masę reikia perskaičiuoti į kilogramus: 140 g = 0,14 kg.'
+},
+{
+type:'numeric',
+topic:'amplitude-periodas-daznis',
+text:'Per 30 s kūnas atlieka 12 svyravimų. Koks jo dažnis (Hz)?',
+unit:'Hz',
+answer:0.4,
+tolerance:0.03,
+steps:[
+ 'f = n / t.',
+ 'f = 12 / 30 = 0,4 Hz.'
+],
+explanation:'Periodas būtų T = 30/12 = 2,5 s, o f = 1/2,5 = 0,4 Hz.'
+},
+
+/* ============ KELIŲ ŽINGSNIŲ UŽDAVINYS ============ */
+{
+type:'parts',
+topic:'amplitude-periodas-daznis',
+text:'Mokinys chronometru matavo laiką, kol matematinė svyruoklė atliks 12 svyravimų. Chronometras sustabdytas ties 15 s.',
+parts:[
+ {label:'a) Koks svyruoklės periodas? (s)',unit:'s',answer:1.25,tolerance:0.03,steps:['T = t / n = 15 / 12 = 1,25 s.']},
+ {label:'b) Kokiu dažniu svyravo svyruoklė? (Hz)',unit:'Hz',answer:0.8,tolerance:0.03,steps:['f = n / t = 12 / 15 = 0,8 Hz (arba f = 1/T = 1/1,25).']}
+],
+explanation:'Pirma randamas periodas T = t/n, o dažnis – atvirkštinis dydis: f = 1/T.'
+},
+{
+type:'parts',
+topic:'amplitude-periodas-daznis',
+text:'Per 15 s kūnas atlieka 3 svyravimus.',
+parts:[
+ {label:'a) Koks svyravimo periodas? (s)',unit:'s',answer:5,tolerance:0.03,steps:['T = t / n = 15 / 3 = 5 s.']},
+ {label:'b) Koks svyravimo dažnis? (Hz)',unit:'Hz',answer:0.2,tolerance:0.03,steps:['f = n / t = 3 / 15 = 0,2 Hz.']},
+ {label:'c) Kiek laiko užtruks 20 svyravimų? (s)',unit:'s',answer:100,tolerance:0.03,steps:['t₂ = T · n₂ = 5 · 20 = 100 s (1 min 40 s).']}
+],
+explanation:'t₂ = T · n₂: vieno svyravimo trukmę padauginame iš svyravimų skaičiaus.'
+},
+{
+type:'parts',
+topic:'matematine-svyruokle',
+text:'Matematinė svyruoklė per 18 s susvyruoja 10 kartų. (g = 10 m/s², π = 3,14)',
+parts:[
+ {label:'a) Koks jos svyravimo periodas? (s)',unit:'s',answer:1.8,tolerance:0.03,steps:['T = t / n = 18 / 10 = 1,8 s.']},
+ {label:'b) Kokiu dažniu ji svyravo? (Hz)',unit:'Hz',answer:0.56,tolerance:0.03,steps:['f = n / t = 10 / 18 ≈ 0,56 Hz (arba f = 1/T = 1/1,8).']},
+ {label:'c) Koks siūlo ilgis? (m)',unit:'m',answer:0.82,tolerance:0.05,steps:['l = T²g/(4π²) = 1,8² · 10 / (4 · 3,14²).','l = 32,4 / 39,44 ≈ 0,82 m.']}
+],
+explanation:'Siūlo ilgį randame iš to paties periodo: l = T²g/(4π²).'
+},
+{
+type:'parts',
+topic:'amplitude-periodas-daznis',
+figure:'svyGraphRead',
+text:'Pagal svyravimo grafiką (x, m nuo t, s) raskite:',
+parts:[
+ {label:'a) Amplitudę (m)',unit:'m',answer:1,tolerance:0.03,steps:['Didžiausias nuokrypis nuo ašies – 1 m. A = 1 m.']},
+ {label:'b) Periodą (s)',unit:'s',answer:4,tolerance:0.03,steps:['Atstumas tarp viršūnių: nuo t = 1 s iki t = 5 s → T = 4 s.']},
+ {label:'c) Dažnį (Hz)',unit:'Hz',answer:0.25,tolerance:0.03,steps:['f = 1/T = 1/4 = 0,25 Hz.']},
+ {label:'d) Kelią per 7 s (m)',unit:'m',answer:7,tolerance:0.03,steps:['Per vieną periodą kūnas nueina 4A = 4 m.','7 s = 1,75 periodo, todėl kelias = 1,75 · 4 = 7 m.']}
+],
+explanation:'Per vieną periodą kūnas nueina 4A, todėl 7 s (1,75 periodo) – 7 m.'
+},
+{
+type:'parts',
+topic:'matematine-svyruokle',
+text:'Matematinės svyruoklės siūlo ilgis 24,8 m, g = 9,8 m/s².',
+parts:[
+ {label:'a) Koks jos svyravimo periodas? (s)',unit:'s',answer:10,tolerance:0.05,steps:['T = 2π√(l/g) = 6,28 · √(24,8/9,8) = 6,28 · 1,59 ≈ 10 s.']},
+ {label:'b) Kiek svyravimų ji atliks per 1 min?',unit:'kartų',answer:6,tolerance:0.05,steps:['n = t / T = 60 / 10 = 6 svyravimus.']}
+],
+explanation:'60 s padalytos iš 10 s periodo gauname 6 svyravimus.'
+}
+            ]
+          }
+        }
       ]
     },
     {
